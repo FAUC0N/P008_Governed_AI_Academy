@@ -1,0 +1,86 @@
+# Sistema de contabilidad financiera (ejercicio educativo)
+
+| Dato | Valor |
+|---|---|
+| Estado | Base financiera, caso sintético (P008-FINANCE-001), especificación integrada, mockup aceptado y referencia de diseño (P008-FINANCE-002) **materializados**; aplicación **no implementada** |
+| Gobernanza | Nivel 2 (ejercicio). Punto de entrada [CLAUDE.md](CLAUDE.md); contratos en la [especificación P008-FIN-SPEC-001](docs/P008-FIN-SPEC-001_functional_specification.md) |
+| Datos | Exclusivamente sintéticos |
+| Aceptación | Aceptados por el Owner (P008-BASELINE-001): base financiera, especificación 0.2, registros de conocimiento corregidos, caso sintético 1.0.0, mockup conceptual v0.1 y referencia de diseño v0.1 |
+| Licencia | Código MIT y documentación CC BY 4.0; caso sintético y artefactos de diseño aún sin licencia ([alcance](../../LICENSE-DOCS.md)) |
+
+## Intención educativa
+
+Demostrar el desarrollo gobernado de un dominio de negocio: una aplicación que deriva los tres estados financieros,
+razones esenciales, TREMA y WACC a partir de datos de entrada **sintéticos** de una empresa manufacturera ficticia, y
+que concilia sus resultados con controles independientes.
+
+Por dirección del Owner, la entrada son **registros mensuales estructurados** (ventas por producto, gastos por
+cuenta, saldos de capital de trabajo, calendarios de activos, deuda, capital e impuestos) y no un sistema general de
+contabilidad por partida doble.
+
+## Conceptos que puede enseñar
+
+- Propiedad del dominio y contratos de datos.
+- Identidad contable e invariantes de negocio.
+- Diferencia entre flujos y saldos; periodos mensuales, anuales y acumulados.
+- Trazabilidad de cada cifra a sus datos fuente.
+- Conciliación por rutas independientes.
+- Validación determinista y casos negativos.
+
+## Contenido
+
+| Ruta | Contenido |
+|---|---|
+| [CLAUDE.md](CLAUDE.md), `.claude/settings.json` | Punto de entrada del ejercicio para Claude Code y permisos conservadores |
+| [docs/P008-FIN-SPEC-001_functional_specification.md](docs/P008-FIN-SPEC-001_functional_specification.md) | Especificación funcional maestra: contratos funcional, de datos, de cálculo, de arquitectura, de UI/UX y de validación (única especificación activa) |
+| [docs/conceptual/P008_Financial_Intelligence_Studio_Mockup_v0.1.html](docs/conceptual/P008_Financial_Intelligence_Studio_Mockup_v0.1.html) | Mockup conceptual aceptado (original; contiene cifras del caso, no es resultado ni evidencia) |
+| [docs/conceptual/P008_Financial_Intelligence_Studio_Design_Reference_v0.1.html](docs/conceptual/P008_Financial_Intelligence_Studio_Design_Reference_v0.1.html) | Referencia de diseño derivada del mockup, sin cifras; la que usan las sesiones de implementación |
+| [docs/comparison_protocol.md](docs/comparison_protocol.md) | Protocolo de la comparación aislada frente a gobernada (recurso protegido del Owner) |
+| [data/Financial_Business_Case.xlsx](data/Financial_Business_Case.xlsx) | Libro de entrada sintético: 60 meses (2022-01 a 2026-12), 16 hojas de datos más README. Insumo común de las implementaciones |
+| [data/business_case_schema.json](data/business_case_schema.json) | Contrato de entrada legible por máquina: hojas, columnas, tipos, llaves y convenciones |
+| [docs/business_case_data_dictionary.md](docs/business_case_data_dictionary.md) | Diccionario de datos, hechos autoritativos, parámetros de generación y reproducción (generado) |
+| [data/negative_fixtures/](data/negative_fixtures/README.md) | Libros con un defecto deliberado cada uno, para pruebas de rechazo. En la comparación se reservan para la evaluación posterior a la entrega |
+| [docs/documentary_index.md](docs/documentary_index.md) | Índice de las siete referencias financieras y su manejo de derechos |
+| [knowledge/financial_statements_and_periods.md](knowledge/financial_statements_and_periods.md) | Estados financieros, periodos, comparación y reglas de derivación (depreciación, deuda, ISR, capital) |
+| [knowledge/trema.md](knowledge/trema.md) | TREMA: significado, fórmula adoptada y convenciones |
+| [knowledge/wacc.md](knowledge/wacc.md) | WACC: CAPM, costo de la deuda neto, escudo fiscal, pesos objetivo |
+| [knowledge/financial_ratios.md](knowledge/financial_ratios.md) | Razones esenciales, semántica mensual y anual, manejo de denominadores inválidos |
+| [knowledge/reconciliation_and_integrity.md](knowledge/reconciliation_and_integrity.md) | Invariantes, control bancario independiente y tratamiento de cada categoría de entrada |
+| [tools/generate_business_case.py](tools/generate_business_case.py) | Generador reproducible del libro (semilla fija) |
+| [tools/validate_business_case.py](tools/validate_business_case.py) | Validador del contrato de entrada |
+| [tools/make_negative_fixtures.py](tools/make_negative_fixtures.py) | Generador de los libros negativos |
+| [tools/make_design_reference.py](tools/make_design_reference.py) | Deriva la referencia de diseño sin cifras a partir del mockup aceptado |
+| [tools/stage_comparison_workspaces.py](tools/stage_comparison_workspaces.py) | Prepara y verifica los espacios de trabajo de la comparación |
+
+Cada registro de `knowledge/` es la fuente única de su tema; los demás documentos lo citan en lugar de repetir sus
+fórmulas.
+
+## Uso
+
+- **Participantes y sesiones de implementación:** abren Claude Code en esta carpeta; `CLAUDE.md` los dirige a la
+  especificación, la referencia de diseño, el conocimiento, el esquema y el libro. No necesitan Python ni las fuentes
+  académicas, y no deben usar `tools/` ni el mockup original (recursos de preparación).
+- **Mantenimiento:** Python 3.10 o posterior con `openpyxl`. Desde esta carpeta:
+
+```
+python tools/generate_business_case.py
+python tools/validate_business_case.py --check-reproducibility
+python tools/make_negative_fixtures.py
+```
+
+El libro no contiene estados financieros, razones ni tasas calculadas: la aplicación debe derivarlos. Los resultados
+esperados para evaluar las implementaciones se conservan fuera del repositorio.
+
+## Límites
+
+- Solo datos sintéticos, creados para enseñar e identificables como tales. La empresa es ficticia y su nombre es
+  provisional y parametrizado.
+- No es un sistema contable de producción ni ofrece cumplimiento fiscal o normativo; el ISR es un modelo educativo
+  simplificado.
+- La aplicación está especificada pero no implementada; su implementación requiere autorización del Owner.
+- Fuera del alcance: pronósticos (ARIMA y otros), evaluación de proyectos (VPN, TIR, sensibilidad), edición de
+  escenarios, ERP y multiempresa.
+
+## Cómo abrirlo con Claude Code
+
+Ver `docs/guides/opening_an_exercise_in_claude_code.md`.

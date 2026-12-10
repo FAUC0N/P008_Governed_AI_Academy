@@ -1,0 +1,35 @@
+# Local, private or generated content that must never become part of the public repository.
+# This file is a convenience, not a confidentiality control: see .ai/governance/public_content_policy.md.
+
+# Local-only working area (private notes, restricted-term lists, local evidence)
+.local/
+
+# Claude Code local settings and runtime state
+.claude/settings.local.json
+.claude/worktrees/
+.claude/*.lock
+CLAUDE.local.md
+
+# Secrets and credentials (none belong in this repository)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+id_rsa*
+id_ed25519*
+
+# Generated artifacts
+# tree.txt: local diagnostic export of the directory tree; it records workstation paths and is not project content
+tree.txt
+*.log
+*.tmp
+__pycache__/
+*.pyc
+
+# Operating system files
+Thumbs.db
+desktop.ini
+.DS_Store
