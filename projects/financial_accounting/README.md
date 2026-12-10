@@ -6,7 +6,7 @@
 | Gobernanza | Nivel 2 (ejercicio). Punto de entrada [CLAUDE.md](CLAUDE.md); contratos en la [especificación P008-FIN-SPEC-001](docs/P008-FIN-SPEC-001_functional_specification.md) |
 | Datos | Exclusivamente sintéticos |
 | Aceptación | Aceptados por el Owner (P008-BASELINE-001): base financiera, especificación 0.2, registros de conocimiento corregidos, caso sintético 1.0.0, mockup conceptual v0.1 y referencia de diseño v0.1 |
-| Licencia | Código MIT y documentación CC BY 4.0; caso sintético y artefactos de diseño aún sin licencia ([alcance](../../LICENSE-DOCS.md)) |
+| Licencia | Herramientas, esquema y código HTML: MIT. Documentación, conocimiento, diseño visual y libros sintéticos: CC BY 4.0 ([alcance](../../LICENSE-DOCS.md)) |
 
 ## Intención educativa
 

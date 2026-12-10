@@ -97,10 +97,10 @@ A commit, a passing check or a published branch is never acceptance.
 
 | ID | Decision | Holder | Needed by |
 |---|---|---|---|
-| OD-01 | Educational license for content and code (possibly different licenses for each) | Owner | **Decided (P008-BASELINE-001):** MIT for original software and code, CC BY 4.0 for original documentation; synthetic dataset and conceptual design artifacts not yet licensed (`LICENSE`, `LICENSE-DOCS.md`) |
+| OD-01 | Educational license for content and code (possibly different licenses for each) | Owner | **Decided (P008-BASELINE-001):** MIT for original software and code, CC BY 4.0 for original documentation (`LICENSE`, `LICENSE-DOCS.md`); dataset and design artifacts under OD-01a |
 | OD-02 | Clearance of the initial public-content candidate and authorization of the first commit | Owner | **Decided (P008-BASELINE-001):** authorized, conditional on the publication gates |
-| OD-03 | Authorization of the first push to `origin` | Owner | **Decided (P008-BASELINE-001):** authorized, conditional on the publication gates and an empty remote |
-| OD-01a | Licensing of the synthetic dataset and the conceptual design artifacts | Owner | Before participants are invited to redistribute them |
+| OD-03 | Authorization of the first push to `origin` | Owner | **Decided and executed (P008-BASELINE-001):** initial publication 2026-12-10, commit `0634f88f57fb7bf7e4db17975f6cc957d91eb7f8` |
+| OD-01a | Licensing of the synthetic dataset and the conceptual design artifacts | Owner | **Decided (P008-BASELINE-001 closeout):** HTML source code and JSON schemas MIT; visual design content and synthetic workbooks (case and negative fixtures) CC BY 4.0 (`LICENSE-DOCS.md`) |
 | OD-04 | Exercise implementation technologies | Owner with agent recommendation | Phase 2 |
 | OD-05 | Whether the exercises remain in this repository or become separate repositories later | Owner | Phase 2 |
 | OD-06 | Supported participant platforms beyond Windows 10/11 | Owner, after validation | Phase 4 |

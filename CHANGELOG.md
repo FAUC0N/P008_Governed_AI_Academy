@@ -23,6 +23,16 @@ No application implemented.
 - `projects/financial_accounting/CLAUDE.md`: fixtures routed as evaluation inputs; no remote retrieval of the
   repository. `projects/financial_accounting/.claude/settings.json`: denies `WebFetch` and `WebSearch`.
 
+### Final publication closeout (follow-up commit)
+
+- Initial publication recorded: 2026-12-10, commit `0634f88f57fb7bf7e4db17975f6cc957d91eb7f8`, 65 files, public at
+  https://github.com/FAUC0N/P008_Governed_AI_Academy.
+- `LICENSE` restored to the standard MIT text; `LICENSE-DOCS.md` holds the full scope; OD-01a decided (HTML source
+  and JSON schemas MIT; visual design and synthetic workbooks CC BY 4.0).
+- `projects/financial_accounting/tools/stage_comparison_workspaces.py`: governed allow-list includes `LICENSE` and
+  `LICENSE-DOCS.md`.
+- Master plan, manifest, READMEs and the P008-BASELINE-001 handoff updated.
+
 ## P008-FINANCE-002 — Financial context integration and workshop baseline readiness
 
 Phase 2 — Educational Projects (financial exercise baseline only). Status: implemented and validated; pending Owner

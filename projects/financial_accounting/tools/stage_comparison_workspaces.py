@@ -5,8 +5,9 @@ SYNTHETIC DATA ONLY. Preparation tool for the Owner; it is itself a protected re
 workspace. Protocol: projects/financial_accounting/docs/comparison_protocol.md.
 
   isolated  the common input only: the workbook (and the negative fixtures when shared), no instructions.
-  governed  an allow-listed copy of the repository: Academy governance, the exercise entrypoint and settings, the
-            specification, the design reference, knowledge, schema, dictionary and the same common input.
+  governed  an allow-listed copy of the repository: Academy governance, license declarations, the exercise
+            entrypoint and settings, the specification, the design reference, knowledge, schema, dictionary and the
+            same common input.
 
 Neither workspace receives the generator or other tools, the accepted original mockup (it embeds case figures),
 the comparison protocol, handoffs, diagnostic exports, expected results or the other arm's work. Files are selected
@@ -38,6 +39,7 @@ FIXTURES = EX + "data/negative_fixtures/"
 # Governed arm: repository-relative files or folder prefixes (ending in "/") that may be copied.
 GOVERNED_ALLOW = [
     "AGENTS.md", "README.md", "PROJECT_MANIFEST.md", "CHANGELOG.md", "CLOSEOUT_CHECKLIST.md",
+    "LICENSE", "LICENSE-DOCS.md",
     ".gitignore", ".gitattributes",
     ".claude/", ".ai/governance/", ".ai/knowledge/",
     "docs/", "workshops/", "scripts/README.md", "scripts/validation/",

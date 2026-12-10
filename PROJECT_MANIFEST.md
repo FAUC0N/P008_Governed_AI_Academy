@@ -10,7 +10,7 @@ Canonical record of the current, verified state. Updated at every closeout. Plan
 | Organization | INVENTSE CORPORATION |
 | Project | P008 — Governed AI Academy |
 | Repository | `P008_Governed_AI_Academy` |
-| Remote | `https://github.com/FAUC0N/P008_Governed_AI_Academy.git` (empty at last verification, 2026-12-10, `git ls-remote`) |
+| Remote | `https://github.com/FAUC0N/P008_Governed_AI_Academy.git` — public at https://github.com/FAUC0N/P008_Governed_AI_Academy since 2026-12-10 |
 | Primary branch | `main` |
 | Project Owner | Jorge Varela |
 | Description | Formación en desarrollo de proyectos gobernados y asistidos por inteligencia artificial |
@@ -70,7 +70,7 @@ Deferred structures are listed in governance §4.4 and are intentionally absent.
 | Financial specification, accepted mockup, design reference, exercise entrypoint and comparison staging | Implemented; structurally validated; discovery observed in a fresh session; specification, mockup and design reference **Owner-accepted** (P008-BASELINE-001) |
 | Exercise implementations (applications) | **Not implemented** (Phase 2) |
 | Participant setup, dependency checks, MCP configuration | Stage A prototype implemented **outside the repository**; automated fixture validation PASS; physical validation **pending**; nothing materialized in the repository |
-| License | **Decided** (OD-01): MIT for code, CC BY 4.0 for documentation (`LICENSE`, `LICENSE-DOCS.md`); synthetic dataset and design artifacts not yet licensed (OD-01a) |
+| License | **Decided** (OD-01, OD-01a): MIT for software, tools, JSON schemas, configuration and HTML source; CC BY 4.0 for documentation, visual design and the synthetic workbooks (`LICENSE`, `LICENSE-DOCS.md`) |
 
 ## 5. Validation status
 
@@ -104,14 +104,15 @@ for later phases). Proposed OD-07 to OD-20 for the workshop infrastructure are l
 plan. Financial exercise decisions (acceptance, final fictional company name, comparison access to the generator,
 exercise entrypoint timing) are listed in `.ai/handoffs/P008-FINANCE-001_handoff.md`; their current state, the
 comparison decisions OD-C1 to OD-C4 (decided in P008-BASELINE-001) are in
-`projects/financial_accounting/docs/comparison_protocol.md`. OD-01, OD-02 and OD-03 are decided; OD-01a (dataset and
-design-artifact licensing) is open.
+`projects/financial_accounting/docs/comparison_protocol.md`. OD-01, OD-01a, OD-02 and OD-03 are decided. Acceptance of the
+Level 1 Academy governance documents remains a separate, open Owner decision.
 
 ## 7. Repository state
 
-This record is part of the initial commit on `main` (*Initialize governed AI academy workshop baseline*), created
-under OD-02 after the P008-BASELINE-001 publication gates; the push to `origin` is authorized under OD-03. The commit
-SHA and the verified remote state are reported in the P008-BASELINE-001 closeout, outside this commit.
+Published. Initial publication 2026-12-10: commit `0634f88f57fb7bf7e4db17975f6cc957d91eb7f8` (*Initialize governed
+AI academy workshop baseline*, 65 files), verified equal to `main` on `origin` with `git ls-remote` and the public GitHub
+API. A follow-up commit (*Finalize workshop publication and licensing records*) records this evidence and the final
+licensing; its SHA is reported in the activity's final execution report, not inside itself.
 
 ## 8. Next recommended activity
 

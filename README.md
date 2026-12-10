@@ -90,13 +90,13 @@ La preparación del entorno para el taller se publicará en una fase posterior.
 
 ## Licencia
 
-- Software y código originales: licencia MIT ([LICENSE](LICENSE)).
-- Documentación educativa original: Creative Commons Atribución 4.0 Internacional ([LICENSE-DOCS.md](LICENSE-DOCS.md)).
-- El caso de negocio sintético y los artefactos de diseño conceptual **aún no tienen licencia**: su visibilidad
-  pública no concede derechos de uso, modificación ni redistribución más allá de lo que permita la ley.
+- Software, scripts, herramientas, esquemas JSON, configuración y código fuente HTML de los mockups: licencia MIT
+  ([LICENSE](LICENSE)).
+- Documentación educativa, especificaciones, gobernanza, registros de conocimiento, diseño visual de los mockups y
+  libros sintéticos (caso de negocio y libros negativos): Creative Commons Atribución 4.0 Internacional.
 
-El alcance exacto por ruta está en [LICENSE-DOCS.md](LICENSE-DOCS.md). Las obras de terceros citadas y las marcas no
-quedan cubiertas.
+El alcance exacto por ruta está en [LICENSE-DOCS.md](LICENSE-DOCS.md). Las obras de terceros citadas, las marcas y
+los logotipos no quedan cubiertos.
 
 ## Gobernanza del contenido
 
