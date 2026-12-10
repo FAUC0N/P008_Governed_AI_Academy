@@ -3,6 +3,43 @@
 Records the actual development activities of this repository, newest first. Current state lives in
 `PROJECT_MANIFEST.md`.
 
+## P008-BASELINE-002 — Financial application baseline and workshop presentation update
+
+Status: Owner-authorized registration and publication to `main`. No application code changed; no forecasting, F10,
+`index_forecasting.html` or P008-FINANCE-003 work executed.
+
+### Added
+
+- `projects/financial_accounting/app/` (21 files), copied unchanged by the Owner from the first experiment's governed
+  arm; Owner-accepted as the product baseline for subsequent evolution (OD-A1); MIT (OD-01c). Byte identity with the
+  original verified file by file; existing suites rerun: Node 32/32 PASS, real-browser check 16/16 PASS (startup,
+  canonical workbook loading, F01–F09).
+- Workshop presentation `workshops/beyond_the_prompt/P008_Governed_AI_Academy_Presentation_v1.16.html` (Owner-produced,
+  unchanged), the active presentation; it adds the forecasting-extension prompt resource.
+- `.ai/prompts/P008-FIN-PROMPT-002_r1.1_forecasting_extension.md` (Owner-placed, unchanged), registered as the authorized
+  assignment for the subsequent experimental F10 extension; identical to the text embedded in v1.16 except for the
+  file's final newline.
+- `.ai/handoffs/P008-BASELINE-002_handoff.md`.
+
+### Removed
+
+- Presentation v1.14, superseded by v1.16 by the Owner; retired in governance §4.5 and recoverable from commit
+  `1c1b533`. Its entries below remain as history.
+
+### Changed
+
+- `LICENSE-DOCS.md`: application source row (OD-01c). Master plan: OD-A1 and OD-01c decided, OD-F and OD-R1 notes
+  (prompt 002 registered; the two cleared images are byte-identical in v1.16). Prompt index, manifest, root, workshop
+  and exercise READMEs, participant guide and exercise `CLAUDE.md` reconciled (application baseline, active
+  presentation, experimental F10 authorization distinct from the candidate resources).
+- Comparison protocol: `projects/financial_accounting/app/` protected for initial builds; extension experiments need their own staging decision.
+- `projects/financial_accounting/tools/stage_comparison_workspaces.py`: tracked files deleted from the working tree are no longer candidates (the tool
+  stopped with `FileNotFoundError` after the presentation replacement); scope stated as initial builds only.
+- `scripts/validation/check_repository_structure.ps1`: the same candidate rule, so a deleted file no longer satisfies a
+  bare-name reference (the stale v1.14 links had been accepted).
+- `scripts/validation/check_public_content.ps1`: a drive letter preceded by any Unicode letter or digit is not a drive
+  path (an escaped newline after an accented word had been reported as one); new self-test for both cases.
+
 ## P008-RELEASE-001 — Repository integrity, financial-only scope and workshop release readiness
 
 Status: the Owner resolved blockers B1 to B3 (OD-R1, OD-R2, OD-01b) and authorized publication of this baseline to

@@ -32,8 +32,8 @@ and validated; pending Owner acceptance. Activity P008-FINANCE-002: specificatio
 entrypoint and settings established, comparison staging defined and verified. Activity P008-BASELINE-001: the
 Owner accepted the financial baseline (P008-FINANCE-001, specification 0.2, corrected knowledge, case 1.0.0,
 mockup v0.1, design reference v0.1), decided licensing (OD-01) and authorized the initial commit and push (OD-02,
-OD-03) subject to the publication gates. The application is not implemented
-(`.ai/handoffs/P008-BASELINE-001_handoff.md`).
+OD-03) subject to the publication gates. The application was not part of that baseline
+(`.ai/handoffs/P008-BASELINE-001_handoff.md`); see *Application baseline registration* below.
 
 **Phase 2 — financial forecasting extension (knowledge foundation only).** Activity P008-FORECAST-001: the original
 common implementation prompt registered byte for byte under `.ai/prompts/`; ARIMA forecasting knowledge record,
@@ -50,11 +50,25 @@ clearance of the two tool screenshots embedded in presentation v1.14 (OD-R1), fo
 deferred to P008-FINANCE-003 after publication (OD-R2), and the license scope of the workshop HTML artifacts (OD-01b).
 Publication of this baseline to `main` authorized by the Owner (`.ai/handoffs/P008-RELEASE-001_handoff.md`).
 
+**Application baseline registration and workshop update.** Activity P008-BASELINE-002 (2026-12-10): by Owner
+direction, the first experiment's governed-arm (Arm B) application, copied into the repository by the Owner, is the
+**product baseline** of the financial exercise, accepted by the Owner as the baseline for subsequent product evolution
+(OD-A1). Location `projects/financial_accounting/app/`, entrypoint `projects/financial_accounting/app/index.html`
+(opened directly over `file://`); 21 files, byte-identical to the original Arm B delivery (SHA-256, file by file);
+source and architecture unchanged; MIT for its source (OD-01c). Existing suites executed again: Node 32/32 PASS,
+real-browser check 16/16 PASS, including startup, canonical workbook loading and the nine views F01–F09. The Owner
+replaced the workshop presentation with v1.16 (v1.14 retired to Git history, governance §4.5), which adds the
+forecasting-extension prompt P008-FIN-PROMPT-002 revision 1.1, registered under `.ai/prompts/` as the authorized
+assignment for the subsequent experimental F10 extension. F10 is not implemented
+(`.ai/handoffs/P008-BASELINE-002_handoff.md`).
+
 **Accepted functional baseline:** specification P008-FIN-SPEC-001 revision 0.2, views F01–F09, the accepted financial
-knowledge records, mockup v0.1 and design reference v0.1, synthetic case 1.0.0, and the first comparative experiment
-with its preserved evidence. **Candidate resources (non-normative, deferred to P008-FINANCE-003, after this publication):** ARIMA knowledge
-record, forecasting contract 0.1, FORECAST-001 assessment and Dashboard/F10 mockup v0.2. F10 is not an implemented,
-validated or accepted capability.
+knowledge records, mockup v0.1 and design reference v0.1, synthetic case 1.0.0, the first comparative experiment with
+its preserved evidence, and the **F01–F09 application** in `projects/financial_accounting/app/` (OD-A1; identity in the
+P008-BASELINE-002 handoff). **Candidate resources (non-normative, deferred to P008-FINANCE-003):** ARIMA knowledge
+record, forecasting contract 0.1, FORECAST-001 assessment and Dashboard/F10 mockup v0.2. **Authorized future
+experimental extension:** F10 through P008-FIN-PROMPT-002 revision 1.1, not yet executed; it does not adopt the
+candidate contract or decide OD-F1 to OD-F9. **Implemented and validated forecasting functionality:** none.
 
 ## 3. Repository architecture
 
@@ -64,20 +78,21 @@ Defined in `.ai/governance/project_architecture_governance.md` §4. Materialized
 .ai/governance/      governance, master plan, public content policy, methodology, knowledge registry
 .ai/knowledge/       1 node (environment)
 .ai/handoffs/        activity handoffs and assessments
-.ai/prompts/         registered prompts (P008-FIN-PROMPT-001, historical)
+.ai/prompts/         registered prompts (P008-FIN-PROMPT-001, historical; P008-FIN-PROMPT-002 r1.1, F10 assignment)
 .claude/             CLAUDE.md, rules/ (2), skills/ (3), settings.json
 docs/philosophy/     governing philosophy
 docs/guides/         opening an exercise in Claude Code
-workshops/beyond_the_prompt/      README, presentation v1.14, evidence/ (comparative study v1.0)
+workshops/beyond_the_prompt/      README, presentation v1.16, evidence/ (comparative study v1.0)
 projects/financial_accounting/   CLAUDE.md, .claude/settings.json, README, knowledge/ (incl. proposed ARIMA forecasting), docs/
                                  (specification, candidate forecasting contract, conceptual/ accepted mockup v0.1, design
                                  reference v0.1 and candidate Dashboard/F10 mockup v0.2, comparison protocol),
-                                 data/ (workbook, schema, negative fixtures), tools/
+                                 data/ (workbook, schema, negative fixtures), tools/,
+                                 app/ (registered F01–F09 application baseline: index.html, css/, js/, tests/, README)
 scripts/validation/  structure and public-content checks
 ```
 
 Deferred structures are listed in governance §4.4 and are intentionally absent; retired structures (the former
-thermal-control exercise) are listed in §4.5.
+thermal-control exercise and the superseded presentation v1.14) are listed in §4.5.
 
 ## 4. Implemented foundation
 
@@ -90,16 +105,18 @@ thermal-control exercise) are listed in §4.5.
 | Native agent configuration | Implemented; structurally validated; discovery documented, **pending independent observation** |
 | Validation scripts | Implemented; operationally validated (executed, self-test passing) |
 | Workshop and exercise identity | Implemented (documentation); financial exercise only since P008-RELEASE-001 |
-| Workshop presentation v1.14 (`workshops/beyond_the_prompt/`) | Owner-produced; registered; unchanged; embedded product screenshots cleared by the Owner (OD-R1); self-contained; resource actions, QR payloads and embedded-artifact identities verified (P008-RELEASE-001); external-computer test of v1.14 **not executed** (earlier version transferred by the Owner) |
+| Workshop presentation v1.16 (`workshops/beyond_the_prompt/`) | Owner-produced; registered unchanged (SHA-256 `23dfffbe…34d5`) as the active presentation (P008-BASELINE-002); replaces v1.14 (retired, governance §4.5). Embedded workbook, applications A and B, prompt 001, study and all seven images are byte-identical to the identities verified for v1.14, so the OD-R1 clearance and the P008-RELEASE-001 provenance review still apply; changes limited to version labels, two case panels, speaker notes and the forecasting-prompt resource, which opens and copies prompt 002 (verified in a browser); external-computer test **not executed** |
 | Comparative study v1.0 of the first experiment (`workshops/beyond_the_prompt/evidence/`) | Owner-produced historical evidence; registered; unchanged |
 | Candidate Dashboard/F10 mockup v0.2 | Owner-placed; registered as a **candidate**, non-normative, deferred to P008-FINANCE-003, after this publication; F10 views verified; Dashboard filters, period selection and reset not represented (FINANCE-003 scope) |
 | Financial exercise foundation (knowledge, documentary index, synthetic workbook, tooling) | Implemented; input and statement-level validation PASS; **Owner-accepted** (P008-BASELINE-001) |
 | Financial specification, accepted mockup, design reference, exercise entrypoint and comparison staging | Implemented; structurally validated; discovery observed in a fresh session; specification, mockup and design reference **Owner-accepted** (P008-BASELINE-001) |
-| Exercise implementations (applications) | **Not implemented** (Phase 2) |
+| Financial exercise application (F01–F09), `projects/financial_accounting/app/` | First experiment's Arm B delivery, Owner-copied unchanged; **Owner-accepted as the product baseline for subsequent evolution** (OD-A1, P008-BASELINE-002); byte identity with the original verified; operationally validated by its existing suites (Node 32/32, browser 16/16); MIT (OD-01c). Evaluator checks of protocol §5 (official negative fixtures, private reference outputs) not recorded as executed |
+| F10 forecasting | **Not implemented, not validated.** Authorized as a future experimental extension through P008-FIN-PROMPT-002 r1.1; candidate resources deferred to P008-FINANCE-003 |
 | Original common implementation prompt P008-FIN-PROMPT-001 | Registered (P008-FORECAST-001); SHA-256 verified; byte preservation enforced by `.gitattributes` |
+| Forecasting-extension prompt P008-FIN-PROMPT-002 revision 1.1 | Owner-approved; registered (P008-BASELINE-002), SHA-256 `a4976585…0b4e`; identical to the text embedded in presentation v1.16 except for the file's final newline; byte preservation enforced by `.gitattributes`; assignment not yet executed |
 | ARIMA forecasting knowledge record and candidate forecasting contract | Implemented (documentation); structurally validated; **candidate, not in force**, deferred to P008-FINANCE-003, after this publication |
 | Participant setup, dependency checks, MCP configuration | Stage A prototype implemented **outside the repository**; automated fixture validation PASS; physical validation **pending**; nothing materialized in the repository |
-| License | **Decided** (OD-01, OD-01a, OD-01b): MIT for software, tools, JSON schemas, configuration and HTML source (including the workshop artifacts and the embedded first-experiment applications); CC BY 4.0 for documentation, educational presentation content, visual design and the synthetic workbooks; speaker photograph, logos and the product screenshots excluded (`LICENSE`, `LICENSE-DOCS.md`) |
+| License | **Decided** (OD-01, OD-01a, OD-01b, OD-01c): MIT for software, tools, JSON schemas, configuration and HTML source (including the workshop artifacts, the embedded first-experiment applications and the application baseline in `projects/financial_accounting/app/`); CC BY 4.0 for documentation, educational presentation content, visual design and the synthetic workbooks; speaker photograph, logos and the product screenshots excluded (`LICENSE`, `LICENSE-DOCS.md`) |
 
 ## 5. Validation status
 
@@ -126,6 +143,7 @@ Last run: 2026-12-09, P008-FOUNDATION-001, Windows PowerShell 5.1 and PowerShell
 | P008-FINANCE-002: repository structure and public content | both checks, see handoff | See `.ai/handoffs/P008-FINANCE-002_handoff.md` |
 | P008-FORECAST-001 (2026-12-10): structure, public content, self-test, restricted terms, artifact identities, workbook validator, formula verification | see handoff | See `.ai/handoffs/P008-FORECAST-001_handoff.md` |
 | P008-RELEASE-001 (2026-12-10): structure (PS 5.1 and 7), public content with restricted terms, self-test, workbook validator with V24 and V25b, design reference, staging of both arms with negative control, presentation resources and QR decoding | see handoff | Structure and public content PASS; see `.ai/handoffs/P008-RELEASE-001_handoff.md` |
+| P008-BASELINE-002 (2026-12-10): application identity, Node suite and real-browser check (startup, canonical workbook, F01–F09); presentation v1.16 payloads, images and forecasting-prompt action; prompt 002 consistency; staging of both arms with negative controls; structure (PS 5.1 and 7) with retired-file control; public content and self-test; licensing | see handoff | Identity 21/21, Node 32/32, browser 16/16, presentation action PASS, staging 7/7 per arm with 4 controls failing as intended, structure 12/12, public content 0 FAIL; restricted-term scan only with an older private list (see handoff) |
 
 ## 6. Pending decisions
 
@@ -137,11 +155,16 @@ exercise entrypoint timing) are listed in `.ai/handoffs/P008-FINANCE-001_handoff
 comparison decisions OD-C1 to OD-C4 (decided in P008-BASELINE-001) are in
 `projects/financial_accounting/docs/comparison_protocol.md`. Forecasting extension decisions OD-F (OD-F1 to OD-F9) are
 in `projects/financial_accounting/docs/forecasting_contract.md` §15 and are deferred with P008-FINANCE-003. OD-01, OD-01a, OD-01b,
-OD-02, OD-03, OD-R1 and OD-R2 are decided. Acceptance of the
+OD-02, OD-03, OD-R1 and OD-R2 are decided. OD-A1 (registration of the application as the product baseline) is
+decided by Owner direction (P008-BASELINE-002), and OD-01c (MIT for the application source) is decided. Acceptance of the
 Level 1 Academy governance documents remains a separate, open Owner decision.
 
 ## 7. Repository state
 
+P008-BASELINE-002 publication (Owner-authorized, 2026-12-10): one commit, *Register financial application baseline and
+update workshop presentation*, on top of `1c1b5339a3228b970a0afbd55f58568325b24663`, pushed normally to `main` on
+`origin`; inventory in the P008-BASELINE-002 handoff. Its SHA and the remote verification are reported in the
+activity's final execution report.
 P008-RELEASE-001 publication (Owner-authorized, 2026-12-10): one commit, *Consolidate financial-only workshop release and
 retire thermal exercise*, on top of `3d70d3cb3712dc17f483ac9261ba0954b1d3b355`, pushed normally to `main` on `origin`; it
 carries the P008-FORECAST-001 and P008-RELEASE-001 changes (inventory in the P008-RELEASE-001 handoff). A commit cannot
@@ -160,9 +183,14 @@ decides the Stage A escalations (launcher mechanism, Windows warnings, npm audit
 
 Release: external clone verification of the published baseline on a separate computer (P008-RELEASE-001 handoff).
 
-Then P008-FINANCE-003, forecasting consolidation (deferred by the Owner): OD-F1 to OD-F9, the specification revision
-that would admit F10, the Dashboard/F10 UI/UX, the governed-arm allow-list for the forecasting documents, and the
-evaluator reference outside the workspaces; first for internal validation, then as a workshop exercise
-(`.ai/handoffs/P008-FORECAST-001_handoff.md`).
+Next experimental activity: the F10 forecasting extension, assigned by the Owner with P008-FIN-PROMPT-002 revision 1.1
+(`.ai/prompts/`) in a fresh session. In the repository, the governed session is opened in `projects/financial_accounting/`
+(the exercise entrypoint routes it to the baseline in `projects/financial_accounting/app/`); a comparative run outside the
+repository (arms A2 and B2, presentation v1.16) first needs its own staging decision (comparison protocol §4). The
+assignment authorizes F10 experimentally; it does not adopt the candidate contract or decide OD-F1 to OD-F9.
+
+P008-FINANCE-003, forecasting consolidation (deferred by the Owner): OD-F1 to OD-F9, the specification revision
+that would admit F10 into the accepted scope, the Dashboard/F10 UI/UX, the governed-arm allow-list for the forecasting
+documents, and the evaluator reference outside the workspaces (`.ai/handoffs/P008-FORECAST-001_handoff.md`).
 
 First comparison experiment: both arms delivered; evaluated in the comparative study v1.0 (protocol §1).

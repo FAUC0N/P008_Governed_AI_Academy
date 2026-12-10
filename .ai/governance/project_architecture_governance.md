@@ -172,14 +172,15 @@ Native skills are the single home for agent procedures (`.claude/skills/`); `.ai
 
 ### 4.5 Retired structures
 
-Structures removed from the distributable tree by Owner decision. They stay in Git history and are not re-created
-without a new Owner assignment. Historical records (`.ai/handoffs/`, `CHANGELOG.md`) may keep citing them; active
-documents other than this table may not. The structural check reads the paths in this table, accepts them only in
-historical records and here, and fails if they reappear.
+Structures and superseded artifact revisions removed from the distributable tree by Owner decision. They stay in Git
+history and are not re-created without a new Owner assignment. Historical records (`.ai/handoffs/`, `CHANGELOG.md`)
+may keep citing them; active documents other than this table may not. The structural check reads the paths in this
+table, accepts them only in historical records and here, and fails if they reappear.
 
 | Path | Former responsibility | Retired by |
 |---|---|---|
 | `projects/thermal_control/` | Thermal Control System exercise (scope README only, never implemented) | Owner direction, P008-RELEASE-001 (2026-12-10); master plan §3 |
+| `workshops/beyond_the_prompt/P008_Governed_AI_Academy_Presentation_v1.14.html` | Workshop presentation v1.14, published in P008-RELEASE-001 | Superseded by the Owner's presentation v1.16 (P008-BASELINE-002, 2026-12-10); recoverable with `git show 1c1b533:<path>` |
 
 ## 5. Context discovery (startup)
 

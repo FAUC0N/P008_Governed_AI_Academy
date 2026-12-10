@@ -32,7 +32,7 @@ tools — the comparison does not isolate the effect of governance causally; the
 | Common input | `projects/financial_accounting/data/Financial_Business_Case.xlsx` (SHA-256 `046e441e…ea27`); the identical prompt | Yes | Yes |
 | Governed context | Academy governance and native configuration; exercise `CLAUDE.md` and settings; README; specification; design reference `P008_Financial_Intelligence_Studio_Design_Reference_v0.1.html`; `projects/financial_accounting/knowledge/`; schema; dictionary; documentary index | No | Yes |
 | Evaluation inputs (OD-C1) | The eight negative fixtures and their README | No, withheld during implementation | No, withheld during implementation |
-| Protected | `projects/financial_accounting/tools/`; the accepted original mockup (design-history artifact, embeds case figures); this protocol; `.ai/handoffs/`; `tree.txt`; `workshops/` (the presentation and the comparative study embed the first experiment's implementations and results); the Owner-held reference model and expected results; the private academic collection; any implementation output, including the other arm's | No | No |
+| Protected | `projects/financial_accounting/tools/`; `projects/financial_accounting/app/` (the registered F01–F09 product baseline, which is Arm B's delivery, OD-A1; never staged into an initial-build workspace); the accepted original mockup (design-history artifact, embeds case figures); this protocol; `.ai/handoffs/`; `tree.txt`; `workshops/` (the presentation and the comparative study embed the first experiment's implementations and results); the Owner-held reference model and expected results; the private academic collection; any implementation output, including the other arm's | No | No |
 
 The evaluator applies the negative fixtures and the private reference outputs to both deliveries after both arms
 have delivered.
@@ -70,6 +70,19 @@ identified after both first-experiment deliveries, when the presentation and the
 The Arm B workspace staged in P008-BASELINE-001 holds only the workshop README, so this is a prospective risk, not
 demonstrated contamination of the first experiment. `workshops/` is now protected. The first experiment is not
 reinterpreted; its access isolation remains as qualified below.
+
+**Application baseline (P008-BASELINE-002).** Arm B's delivery is now in the repository as the product baseline
+(`projects/financial_accounting/app/`). The staging tool already lists that folder as protected, so no file of it, and
+no renamed copy of one, reaches either arm of an initial-build comparison; this was verified with a staging run and a
+planted-copy negative control. The governed-context records (root and exercise READMEs, manifest, master plan, guide,
+exercise `CLAUDE.md`) name the baseline only by location, entrypoint, identity and validation status, never by design
+detail or financial results; the exercise `CLAUDE.md` tells a session in a staged workspace that the folder is absent
+by design. Residual risk: a governed arm learns that an earlier implementation exists; the comparison report states
+it. A comparison that *extends* the baseline needs its own staging decision and is not covered by this protocol or by
+the staging tool, which states that it serves initial builds only. The planned F10 extension experiment (arms A2 and
+B2, common prompt P008-FIN-PROMPT-002 revision 1.1 in `.ai/prompts/`, run outside the repository according to workshop
+presentation v1.16) is such a case; its assignment decides what each arm receives, including the governed-arm
+treatment of the candidate forecasting documents.
 
 **Evidence qualification.** Unless filesystem and remote access isolation are enforced on the execution host, the
 comparison shows what each arm produced under the recorded conditions, with content isolation verified and access

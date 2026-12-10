@@ -1,6 +1,7 @@
 # Cómo abrir un ejercicio en Claude Code
 
-> **Estado:** guía preliminar. La aplicación del ejercicio no está implementada en este repositorio. El
+> **Estado:** guía preliminar. La aplicación del ejercicio (vistas F01–F09) está registrada como línea base en
+> `projects/financial_accounting/app/`; se abre con `index.html`, sin servidor. El
 > descubrimiento de instrucciones en `projects/financial_accounting/` se observó en una sesión real; el resto se basa
 > en la documentación de Claude Code (`.ai/knowledge/environment/claude_code_instruction_discovery.md`).
 

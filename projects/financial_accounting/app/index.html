@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>Financial Intelligence Studio</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip" href="#view">Saltar al contenido</a>
+  <div class="shell">
+    <aside>
+      <div class="brand"><div class="mark" aria-hidden="true">F</div><div><strong>Financial<br>Intelligence Studio</strong><small>P008 · ACADEMY</small></div></div>
+      <nav id="nav" aria-label="Ambientes de análisis"></nav>
+      <div class="sidefoot" id="sidestatus"></div>
+    </aside>
+    <main>
+      <header class="top">
+        <div class="company" id="company"></div>
+        <div class="toolbar">
+          <div class="period" role="group" aria-label="Periodo de análisis">
+            <label for="year">Ejercicio</label><select id="year"></select>
+            <label for="month">Periodo</label><select id="month"></select>
+            <span class="period-note" id="period-note"></span>
+          </div>
+          <label class="button primary" id="loadlabel" for="file"><span id="loadtext">Cargar libro Excel</span></label>
+          <input type="file" id="file" class="sr-only" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
+        </div>
+      </header>
+      <div class="content" id="view" tabindex="-1"></div>
+    </main>
+  </div>
+  <dialog id="lineage" aria-labelledby="lineage-title">
+    <div class="dlg-head"><h2 id="lineage-title">Origen del dato</h2><button type="button" class="button" id="lineage-close">Cerrar</button></div>
+    <div id="lineage-body"></div>
+  </dialog>
+  <div id="live" class="sr-only" aria-live="polite"></div>
+
+  <!-- Classic scripts (not ES modules) so the page works when opened directly from disk (file://). -->
+  <script src="js/lib/decimal.js"></script>
+  <script src="js/lib/periods.js"></script>
+  <script src="js/import/xlsx_reader.js"></script>
+  <script src="js/import/schema.js"></script>
+  <script src="js/import/validator.js"></script>
+  <script src="js/domain/engine.js"></script>
+  <script src="js/domain/analysis.js"></script>
+  <script src="js/app/pipeline.js"></script>
+  <script src="js/app/state.js"></script>
+  <script src="js/ui/format.js"></script>
+  <script src="js/ui/components.js"></script>
+  <script src="js/ui/views_business.js"></script>
+  <script src="js/ui/views_statements.js"></script>
+  <script src="js/ui/views_analysis.js"></script>
+  <script src="js/app/main.js"></script>
+</body>
+</html>

@@ -10,8 +10,12 @@ workspace. Protocol: projects/financial_accounting/docs/comparison_protocol.md.
             same common input.
 
 Neither workspace receives the generator or other tools, the accepted original mockup (it embeds case figures),
-the comparison protocol, handoffs, diagnostic exports, expected results or the other arm's work. Files are selected
-from an allow-list, so anything added to the repository later stays out until the list is changed deliberately.
+the comparison protocol, handoffs, diagnostic exports, expected results, the workshop material, the registered
+application baseline (app/) or the other arm's work. Files are selected from an allow-list, so anything added to the
+repository later stays out until the list is changed deliberately.
+
+Scope: initial-build comparisons only. Staging for an experiment that extends the application baseline (for example
+the F10 forecasting extension) is not provided here; it needs its own Owner-decided allow-list (protocol §4).
 
 Requirements: Python 3.10+ (standard library) and git on PATH (to list the repository's candidate files).
 
@@ -75,11 +79,17 @@ def matches(rel: str, entries) -> bool:
 
 
 def candidate_files() -> list[str]:
+    """Files the repository would contain if the working tree were committed now.
+
+    Tracked files deleted from the working tree (for example a superseded artifact revision) are not candidates:
+    they cannot be staged and their content is no longer in the repository's current state.
+    """
     out = subprocess.run(["git", "-C", str(REPO_ROOT), "-c", "core.quotepath=off", "ls-files", "--cached",
                           "--others", "--exclude-standard"], capture_output=True, text=True, encoding="utf-8")
     if out.returncode != 0:
         raise SystemExit(2)
-    return sorted({line.strip() for line in out.stdout.splitlines() if line.strip()})
+    listed = {line.strip() for line in out.stdout.splitlines() if line.strip()}
+    return sorted(f for f in listed if (REPO_ROOT / f).is_file())
 
 
 def expected_files(arm: str, fixtures: bool) -> dict[str, str]:

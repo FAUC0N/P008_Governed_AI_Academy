@@ -57,11 +57,15 @@ function Test-RepoPath([string]$RelativePath) {
 
 $gitAvailable = $null -ne (Get-Command git -ErrorAction SilentlyContinue)
 
-# Candidate files: tracked plus untracked-but-not-ignored (what could be committed).
+# Candidate files: tracked plus untracked-but-not-ignored (what could be committed). Tracked files deleted from the
+# working tree are not candidates: they will not be in the next commit, so they must not satisfy a reference.
 function Get-CandidateFiles {
     if ($gitAvailable) {
         $out = & git -C $Root -c core.quotepath=off ls-files --cached --others --exclude-standard 2>$null
-        if ($LASTEXITCODE -eq 0) { return @($out | Where-Object { $_ } | Sort-Object -Unique) }
+        if ($LASTEXITCODE -eq 0) {
+            return @($out | Where-Object { $_ -and (Test-Path -LiteralPath (Join-Path $Root ($_ -replace '/', '\')) -PathType Leaf) } |
+                Sort-Object -Unique)
+        }
     }
     return @(Get-ChildItem -LiteralPath $Root -Recurse -File -Force |
         Where-Object { $_.FullName -notmatch '[\\/]\.git([\\/]|$)' } |

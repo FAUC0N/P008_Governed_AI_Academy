@@ -57,7 +57,7 @@ $Rules = @(
     @{ Id = 'GOOGLE_API_KEY';       Sev = 'FAIL';   Secret = $true;  Re = '\bAIza[0-9A-Za-z_-]{35}' },
     @{ Id = 'ASSIGNED_SECRET';      Sev = 'FAIL';   Secret = $true;  Re = '(?i)\b(password|passwd|pwd|secret|api[_-]?key|access[_-]?token|auth[_-]?token|client[_-]?secret)\b\s*[:=]\s*[''"][^''"\s]{6,}[''"]' },
     @{ Id = 'URL_CREDENTIALS';      Sev = 'FAIL';   Secret = $true;  Re = '(?i)\b[a-z][a-z0-9+.-]*://[^/\s:@]+:[^/\s@]+@' },
-    @{ Id = 'WINDOWS_ABS_PATH';     Sev = 'FAIL';   Secret = $false; Re = '(?<![A-Za-z0-9])[A-Za-z]:[\\/][A-Za-z0-9_.-]' },
+    @{ Id = 'WINDOWS_ABS_PATH';     Sev = 'FAIL';   Secret = $false; Re = '(?<![\p{L}\p{N}])[A-Za-z]:[\\/][A-Za-z0-9_.-]' },
     @{ Id = 'UNIX_HOME_PATH';       Sev = 'FAIL';   Secret = $false; Re = '(/Users/|/home/)[A-Za-z0-9._-]+' },
     @{ Id = 'UNC_PATH';             Sev = 'FAIL';   Secret = $false; Re = '(?<![A-Za-z0-9\\])\\\\[A-Za-z0-9._-]+\\[A-Za-z0-9$._-]+' },
     @{ Id = 'SSH_REMOTE';           Sev = 'REVIEW'; Secret = $false; Re = '\bgit@[A-Za-z0-9.-]+:[A-Za-z0-9._/-]+' },
@@ -217,6 +217,17 @@ if ($SelfTest) {
     Test-Text 'selftest' "Texto educativo con datos sinteticos, una hora 10:30 y la ruta docs/guides/." @('zyxwvut')
     if (@($script:Findings | Where-Object { $_.Sev -eq 'FAIL' }).Count -eq 0) { Write-Output '[PASS] clean text has no FAIL findings' }
     else { $failed++; Write-Output '[FAIL] clean text produced FAIL findings' }
+
+    # A drive letter is never the last letter of a word: an escaped newline after an accented word ending in a
+    # letter is not a path, while a drive path after punctuation still is.
+    $script:Findings.Clear()
+    Test-Text 'selftest' ('Validaci' + [char]0x00F3 + 'n:' + '\' + 'n- Evaluaci' + [char]0x00F3 + 'n') @('zyxwvut')
+    $escapeOk = @($script:Findings | Where-Object { $_.Id -eq 'WINDOWS_ABS_PATH' }).Count -eq 0
+    $script:Findings.Clear()
+    Test-Text 'selftest' ('ruta (D' + ':' + '\' + 'datos\x)') @('zyxwvut')
+    $pathOk = @($script:Findings | Where-Object { $_.Id -eq 'WINDOWS_ABS_PATH' }).Count -eq 1
+    if ($escapeOk -and $pathOk) { Write-Output '[PASS] drive paths detected after punctuation, not inside words' }
+    else { $failed++; Write-Output '[FAIL] drive-path word boundary' }
 
     $script:Findings.Clear()
     Test-FileName 'config/.env'; Test-FileName 'keys/server.pem'; Test-FileName '.claude/settings.local.json'

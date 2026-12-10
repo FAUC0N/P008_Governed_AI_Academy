@@ -1,7 +1,8 @@
 # Licensing of P008 Governed AI Academy
 
 Copyright © 2026 INVENTSE CORPORATION, for the original project materials whose rights it owns. Licensing decided by
-the Project Owner (master plan OD-01 and OD-01a, P008-BASELINE-001; OD-01b, P008-RELEASE-001).
+the Project Owner (master plan OD-01 and OD-01a, P008-BASELINE-001; OD-01b, P008-RELEASE-001; OD-01c,
+P008-BASELINE-002).
 
 This file is the license-scope declaration of the repository. Two licenses apply, each to the materials listed in the
 scope table:
@@ -20,6 +21,7 @@ Suggested attribution: *"P008 Governed AI Academy", INVENTSE CORPORATION, CC BY 
 |---|---|---|
 | Original software, scripts and tools | `scripts/validation/*.ps1`; `projects/financial_accounting/tools/*.py` | MIT |
 | Original JSON schemas and software configuration | `projects/financial_accounting/data/business_case_schema.json`; `.gitignore`, `.gitattributes`, `.claude/settings.json`, `projects/financial_accounting/.claude/settings.json` | MIT |
+| Original application source code of Financial Intelligence Studio (the F01–F09 product baseline: HTML, CSS, JavaScript and tests). The same code as application B embedded in the workshop artifacts; produced under the Owner's direction; no third-party code, libraries or fonts are included. Its README is documentation (Markdown row below) | `projects/financial_accounting/app/` (all files except `*.md`) | MIT |
 | Original HTML source code of the conceptual mockups (markup, styles and scripts) | `projects/financial_accounting/docs/conceptual/*.html` | MIT |
 | Original visual design content of the conceptual mockups (layout, composition and visual presentation) | `projects/financial_accounting/docs/conceptual/*.html` | CC BY 4.0 |
 | Original educational documentation, specifications, governance documents and knowledge records | Every Markdown file (`*.md`) of the repository, including this one | CC BY 4.0 |

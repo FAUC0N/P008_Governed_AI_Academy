@@ -7,7 +7,7 @@
 | Fecha | 10 de diciembre de 2026 |
 | Duración | Cuatro horas |
 | Sede | IA Center, Ciudad Juárez, México |
-| Presentación vigente | [P008_Governed_AI_Academy_Presentation_v1.14.html](P008_Governed_AI_Academy_Presentation_v1.14.html) (v1.14) |
+| Presentación vigente | [P008_Governed_AI_Academy_Presentation_v1.16.html](P008_Governed_AI_Academy_Presentation_v1.16.html) (v1.16; sustituye a v1.14, que se conserva en el historial de Git) |
 | Estado del material | Ver `PROJECT_MANIFEST.md` |
 
 ## Propósito
@@ -24,13 +24,16 @@ El ejercicio es un vehículo para practicar el desarrollo gobernado; no es el ob
 |---|---|---|
 | Financial Intelligence Studio | Desarrollo gobernado de un dominio de negocio: estados financieros, razones, TREMA y WACC a partir de un caso sintético; extensión de pronóstico ARIMA propuesta | `projects/financial_accounting/` |
 
-La aplicación no está implementada en este repositorio.
+La aplicación del ejercicio (vistas F01–F09) está registrada en el repositorio como línea base del producto
+(`projects/financial_accounting/app/`); el pronóstico F10 no está implementado. La extensión F10 es el siguiente
+ejercicio experimental; su asignación registrada es el prompt `P008-FIN-PROMPT-002` revisión 1.1
+([`.ai/prompts/`](../../.ai/prompts/README.md)).
 
 ## Presentación y evidencia
 
 | Archivo | Contenido |
 |---|---|
-| [P008_Governed_AI_Academy_Presentation_v1.14.html](P008_Governed_AI_Academy_Presentation_v1.14.html) | Presentación del taller, autocontenida: se abre en un navegador sin servidor ni conexión. Incluye el caso de negocio, las dos implementaciones originales del primer experimento comparativo, el prompt común, el estudio comparativo y los códigos QR del repositorio y de contacto del expositor |
+| [P008_Governed_AI_Academy_Presentation_v1.16.html](P008_Governed_AI_Academy_Presentation_v1.16.html) | Presentación del taller, autocontenida: se abre en un navegador sin servidor ni conexión. Incluye el caso de negocio, las dos implementaciones originales del primer experimento comparativo, el prompt común, el prompt de la extensión de pronósticos (P008-FIN-PROMPT-002 r1.1, para consultar y copiar), el estudio comparativo y los códigos QR del repositorio y de contacto del expositor |
 | [evidence/P008_Financial_Intelligence_Studio_Comparative_Study_v1.0.html](evidence/P008_Financial_Intelligence_Studio_Comparative_Study_v1.0.html) | Estudio comparativo v1.0 del primer experimento (implementación aislada frente a gobernada), evidencia histórica |
 
 Las implementaciones incrustadas son la evidencia original de la primera entrega y no se modifican. Ningún archivo de
