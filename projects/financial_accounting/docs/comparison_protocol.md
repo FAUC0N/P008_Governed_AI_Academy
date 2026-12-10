@@ -12,7 +12,7 @@
 | Arm | Receives | State (2026-12-10) |
 |---|---|---|
 | A — Isolated | The common prompt and the workbook only. No repository, instructions, knowledge, specification or design | **Delivered** (first isolated implementation obtained by the Owner). Its conditions are not changed retroactively |
-| B — Governed | The common prompt, the workbook and the governed context through repository discovery (exercise `CLAUDE.md`) | **Not started.** Workspace staged and verified in P008-BASELINE-001 |
+| B — Governed | The common prompt, the workbook and the governed context through repository discovery (exercise `CLAUDE.md`) | **Delivered** (first experiment; workspace staged and verified in P008-BASELINE-001). Its delivery and A's are frozen and are evaluated in the Owner's comparative study v1.0 (`workshops/beyond_the_prompt/evidence/`) |
 
 Arm A metadata recorded in this repository: none. Model, effort, tool set, environment and elapsed time of Arm A are
 held by the Owner and are **not recorded here**; they are added only from the Owner's own record, never estimated.
@@ -32,7 +32,7 @@ tools — the comparison does not isolate the effect of governance causally; the
 | Common input | `projects/financial_accounting/data/Financial_Business_Case.xlsx` (SHA-256 `046e441e…ea27`); the identical prompt | Yes | Yes |
 | Governed context | Academy governance and native configuration; exercise `CLAUDE.md` and settings; README; specification; design reference `P008_Financial_Intelligence_Studio_Design_Reference_v0.1.html`; `projects/financial_accounting/knowledge/`; schema; dictionary; documentary index | No | Yes |
 | Evaluation inputs (OD-C1) | The eight negative fixtures and their README | No, withheld during implementation | No, withheld during implementation |
-| Protected | `projects/financial_accounting/tools/`; the accepted original mockup (design-history artifact, embeds case figures); this protocol; `.ai/handoffs/`; `tree.txt`; the Owner-held reference model and expected results; the private academic collection; any implementation output, including the other arm's | No | No |
+| Protected | `projects/financial_accounting/tools/`; the accepted original mockup (design-history artifact, embeds case figures); this protocol; `.ai/handoffs/`; `tree.txt`; `workshops/` (the presentation and the comparative study embed the first experiment's implementations and results); the Owner-held reference model and expected results; the private academic collection; any implementation output, including the other arm's | No | No |
 
 The evaluator applies the negative fixtures and the private reference outputs to both deliveries after both arms
 have delivered.
@@ -64,6 +64,12 @@ future isolated runs; Arm A was not staged with it.
 Operator rules for Arm B: default permission mode (never bypass or auto-approve); no connectors or browser tools
 enabled for the session; deny and record every request to read outside the workspace or to reach the network other
 than the model service; one arm at a time; new folder so no earlier session memory applies.
+
+**Staging chronology (P008-RELEASE-001).** The governed allow-list once included all of `workshops/`. The risk was
+identified after both first-experiment deliveries, when the presentation and the comparative study were added there.
+The Arm B workspace staged in P008-BASELINE-001 holds only the workshop README, so this is a prospective risk, not
+demonstrated contamination of the first experiment. `workshops/` is now protected. The first experiment is not
+reinterpreted; its access isolation remains as qualified below.
 
 **Evidence qualification.** Unless filesystem and remote access isolation are enforced on the execution host, the
 comparison shows what each arm produced under the recorded conditions, with content isolation verified and access

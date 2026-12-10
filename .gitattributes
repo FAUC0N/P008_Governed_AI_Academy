@@ -2,3 +2,5 @@
 * text=auto
 *.ps1 text eol=crlf
 *.cmd text eol=crlf
+# Registered historical prompts are preserved byte for byte (identity is their SHA-256): no line-ending conversion.
+.ai/prompts/P008-*-PROMPT-*.md -text

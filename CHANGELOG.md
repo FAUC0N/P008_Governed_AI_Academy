@@ -3,6 +3,71 @@
 Records the actual development activities of this repository, newest first. Current state lives in
 `PROJECT_MANIFEST.md`.
 
+## P008-RELEASE-001 — Repository integrity, financial-only scope and workshop release readiness
+
+Status: the Owner resolved blockers B1 to B3 (OD-R1, OD-R2, OD-01b) and authorized publication of this baseline to
+`main`. No application functionality implemented; no comparison exercise started; P008-FINANCE-003 deferred.
+
+### Removed
+
+- `projects/thermal_control/README.md` and its folder: the Thermal Control System exercise (scope README only, never
+  implemented) is withdrawn from the active workshop scope by Owner direction. The file stays in Git history
+  (blob `ae6358c6`, commit `3d70d3c`). Its earlier entries below remain as history.
+
+### Added
+
+- Registered the Owner-placed workshop presentation
+  `workshops/beyond_the_prompt/P008_Governed_AI_Academy_Presentation_v1.14.html` and the comparative study
+  `workshops/beyond_the_prompt/evidence/P008_Financial_Intelligence_Studio_Comparative_Study_v1.0.html` (both
+  unchanged).
+- Registered the Owner-placed conceptual mockup
+  `projects/financial_accounting/docs/conceptual/P008_Financial_Intelligence_Studio_Dashboard_F10_Mockup_v0.2.html`
+  as a **candidate** UI/UX reference (proposed, not accepted; unchanged).
+- Governance §4.5 *Retired structures*; `.ai/handoffs/P008-RELEASE-001_handoff.md`.
+
+### Changed
+
+- Financial-only scope reconciled: root README, workshop README, participant guide, master plan §3, §5 and §6,
+  manifest, instruction-discovery knowledge node.
+- `projects/financial_accounting/tools/stage_comparison_workspaces.py`: `workshops/` moved from the governed
+  allow-list to the protected list (the presentation and study embed the first experiment's implementations and
+  results); retired thermal path removed from the allow-list.
+- `scripts/validation/check_repository_structure.ps1`: no longer requires the thermal README; reads governance §4.5,
+  fails if a retired structure reappears and accepts retired paths only in historical records.
+- Comparison protocol (Arm B delivered; workshop material protected; staging chronology: prospective risk, not
+  demonstrated contamination), exercise `CLAUDE.md` (candidate mockup routed as candidate; workshop material
+  protected), exercise README, forecasting contract (candidate UI/UX pointer; deferred status).
+- Owner decisions recorded in the master plan: OD-R1 (screenshot clearance), OD-R2 (release scope; forecasting
+  consolidation deferred to P008-FINANCE-003), OD-01b (workshop artifact licensing).
+- `LICENSE-DOCS.md`: scope for `workshops/**/*.html` (MIT software and embedded first-experiment applications, CC BY 4.0
+  educational content) and exclusions (speaker photograph, logos, product screenshots). `LICENSE` unchanged.
+- Accepted baseline versus candidate forecasting resources distinguished in the manifest, master plan, root README,
+  knowledge registry, exercise README and exercise `CLAUDE.md`.
+
+## P008-FORECAST-001 — ARIMA financial forecasting knowledge foundation
+
+Status: knowledge, candidate contract and assessment materialized and validated; **proposed, pending Owner
+acceptance**. No implementation; frozen implementations, workbook and accepted specification unchanged. Nothing
+committed or published.
+
+### Added
+
+- `.ai/prompts/P008-FIN-PROMPT-001_initial_implementation.md` (placed by the Owner; registered, SHA-256 verified,
+  unchanged) and `.ai/prompts/README.md` (prompt index).
+- `projects/financial_accounting/knowledge/arima_forecasting.md`: time-series foundations, ARIMA methodology,
+  validation and forecasting, with source-supported and proposed statements distinguished.
+- `projects/financial_accounting/docs/forecasting_contract.md`: candidate forecasting contract P008-FIN-FCST-001
+  (proposed, not in force) with decisions OD-F1 to OD-F9.
+- `.ai/handoffs/P008-FORECAST-001_assessment.md` and `.ai/handoffs/P008-FORECAST-001_handoff.md`.
+
+### Changed
+
+- Governance §4.1 lists `.ai/prompts/`, removed from the deferred structures (§4.4); §3.3 notes the proposed
+  forecasting records.
+- `.gitattributes`: registered prompts are stored without line-ending conversion (byte-for-byte identity).
+- Documentary index (§3, new §4: M14, M17, M18, M26 and public references W01–W03), exercise README, exercise
+  `CLAUDE.md` (forecasting routed as proposed and out of scope), knowledge registry, master plan (OD-F), manifest.
+
 ## P008-BASELINE-001 — Owner acceptance, workshop baseline publication and comparison readiness
 
 Status: Owner acceptance recorded; publication gates executed; initial commit and push authorized (OD-02, OD-03).

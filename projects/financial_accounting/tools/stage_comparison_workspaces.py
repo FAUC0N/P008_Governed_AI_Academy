@@ -42,8 +42,7 @@ GOVERNED_ALLOW = [
     "LICENSE", "LICENSE-DOCS.md",
     ".gitignore", ".gitattributes",
     ".claude/", ".ai/governance/", ".ai/knowledge/",
-    "docs/", "workshops/", "scripts/README.md", "scripts/validation/",
-    "projects/thermal_control/README.md",
+    "docs/", "scripts/README.md", "scripts/validation/",
     EX + "CLAUDE.md", EX + ".claude/settings.json", EX + "README.md",
     EX + "docs/P008-FIN-SPEC-001_functional_specification.md",
     EX + "docs/business_case_data_dictionary.md",
@@ -60,6 +59,9 @@ PROTECTED = [
     EX + "docs/comparison_protocol.md",
     EX + "app/",
     ".ai/handoffs/", ".local/", "tree.txt",
+    # Workshop material: the presentation and its evidence embed earlier implementations, comparison results
+    # and the case workbook, so no workshop file reaches an implementation workspace.
+    "workshops/",
 ]
 INSTRUCTION_FILES = ("CLAUDE.md", "CLAUDE.local.md", "AGENTS.md", ".claude")
 

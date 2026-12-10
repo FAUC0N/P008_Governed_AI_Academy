@@ -38,19 +38,24 @@ restates them. If this file and a governed document disagree, the governed docum
 | Input meaning | `docs/business_case_data_dictionary.md` |
 | Application behavior, architecture, integration, acceptance | the specification |
 | Conceptual visual representation | the accepted mockup, used through the design reference |
+| Forecasting method and candidate contract — **candidate, not in force; deferred to P008-FINANCE-003** | `knowledge/arima_forecasting.md`, `docs/forecasting_contract.md` |
+| Candidate UI/UX for the Dashboard revision and F10 forecasting — **candidate, not in force; deferred to P008-FINANCE-003** | `docs/conceptual/P008_Financial_Intelligence_Studio_Dashboard_F10_Mockup_v0.2.html` |
 
 A conflict between them is reported to the Owner; it is never resolved by silently changing a method or the scope.
 
 ## Rules
 
+- **Forecasting is out of scope** (specification FC-01). The forecasting knowledge record and candidate contract are
+  proposals; do not implement forecasting unless an Owner assignment adopts them through a specification revision.
 - Derive every figure from the workbook. Figures found in documents, mockups or earlier outputs are never results,
   defaults or test oracles.
 - **Protected resources.** Do not open `tools/` (dataset generator with the financial simulation, maintenance
   tooling), the accepted original mockup `docs/conceptual/P008_Financial_Intelligence_Studio_Mockup_v0.1.html`
-  (embeds case figures), `docs/comparison_protocol.md`, expected results, or another implementation's work. In a
-  staged comparison workspace they are absent by design; do not search for them elsewhere on the machine. The
-  boundary is enforced by staging and permissions, not by this instruction alone (`docs/comparison_protocol.md`,
-  available in the repository).
+  (embeds case figures), `docs/comparison_protocol.md`, the workshop presentation and evidence under
+  `../../workshops/` (they embed earlier implementations and comparison results), expected results, or another
+  implementation's work. In a staged comparison workspace they are absent by design; do not search for them
+  elsewhere on the machine. The boundary is enforced by staging and permissions, not by this instruction alone
+  (`docs/comparison_protocol.md`, available in the repository).
 - Stay inside this folder. No new dependency, framework or network access without a demonstrated need recorded for
   Owner review (specification AC-01, AC-04). Do not retrieve this repository or its history from any remote
   source.

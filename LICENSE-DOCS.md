@@ -1,7 +1,7 @@
 # Licensing of P008 Governed AI Academy
 
 Copyright © 2026 INVENTSE CORPORATION, for the original project materials whose rights it owns. Licensing decided by
-the Project Owner (master plan OD-01 and OD-01a, P008-BASELINE-001).
+the Project Owner (master plan OD-01 and OD-01a, P008-BASELINE-001; OD-01b, P008-RELEASE-001).
 
 This file is the license-scope declaration of the repository. Two licenses apply, each to the materials listed in the
 scope table:
@@ -25,11 +25,21 @@ Suggested attribution: *"P008 Governed AI Academy", INVENTSE CORPORATION, CC BY 
 | Original educational documentation, specifications, governance documents and knowledge records | Every Markdown file (`*.md`) of the repository, including this one | CC BY 4.0 |
 | Synthetic business case workbook | `projects/financial_accounting/data/Financial_Business_Case.xlsx` | CC BY 4.0 |
 | Synthetic negative-fixture workbooks | `projects/financial_accounting/data/negative_fixtures/*.xlsx` | CC BY 4.0 |
+| Original HTML software of the workshop artifacts (markup, styles and scripts of the presentation and the comparative study) | `workshops/**/*.html` | MIT |
+| Original application source code of the first comparative experiment, embedded in the workshop artifacts (application A, a single HTML file, and the application B files inside the embedded ZIP). Produced under the Owner's direction; no third-party code, libraries or fonts are included; preserved unchanged as historical evidence | embedded in `workshops/**/*.html` | MIT |
+| Original educational content of the workshop artifacts (texts, speaker notes, diagrams, layout and visual design of the presentation and the comparative study) | `workshops/**/*.html` | CC BY 4.0 |
+| Embedded copies of repository materials (the synthetic workbook, the registered common prompt) | embedded in `workshops/**/*.html` | As their repository source: CC BY 4.0 |
 
 ## Not covered by any license here
 
 - Third-party works cited in `projects/financial_accounting/docs/documentary_index.md`: they are referenced, not
   included, and remain under their owners' rights.
 - Corporate trademarks, names and logos, including the organization name and third-party product names.
+- The speaker photograph and personal likeness embedded in the workshop presentation.
+- The product screenshots embedded in the workshop presentation (the Pathway slides) and any other proprietary
+  product imagery. The Owner authorized their distribution as part of the presentation (master plan OD-R1); no right
+  to reuse, modify or redistribute them separately is granted.
 - Any material whose ownership or redistribution authority is not held by INVENTSE CORPORATION. None is intended to
   be present (`.ai/governance/public_content_policy.md`).
+- Third-party dependencies, where any are added later, keep their own licenses and required notices. None is
+  embedded in the current artifacts.

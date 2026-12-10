@@ -68,7 +68,7 @@ Exercise knowledge is not registered as Academy nodes; each exercise indexes its
 
 | Exercise | Index | Records |
 |---|---|---|
-| Financial Accounting System | `projects/financial_accounting/README.md`, entrypoint `projects/financial_accounting/CLAUDE.md` | `projects/financial_accounting/knowledge/` (statements and periods, TREMA, WACC, ratios, reconciliation) |
+| Financial Accounting System | `projects/financial_accounting/README.md`, entrypoint `projects/financial_accounting/CLAUDE.md` | `projects/financial_accounting/knowledge/` (statements and periods, TREMA, WACC, ratios, reconciliation; ARIMA forecasting — candidate, not in force, deferred to P008-FINANCE-003) |
 
 ## 6. Superseded nodes
 

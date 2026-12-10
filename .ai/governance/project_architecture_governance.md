@@ -88,7 +88,8 @@ synthetic input dataset and dataset tooling (P008-FINANCE-001), and, by Owner di
 product specification, accepted conceptual mockup with its design reference, comparison protocol, entrypoint
 (`projects/financial_accounting/CLAUDE.md`) and settings (`projects/financial_accounting/.claude/settings.json`).
 Its exercise contracts live in the specification and knowledge records; no separate exercise governance tree is
-created.
+created. P008-FORECAST-001 added a proposed forecasting knowledge record and a candidate forecasting contract; both
+are not in force until the Owner adopts them through a specification revision.
 
 ### 3.4 Instruction discovery and authority inheritance
 
@@ -117,6 +118,7 @@ Participant guidance: `docs/guides/opening_an_exercise_in_claude_code.md`.
 | `.ai/governance/` | Normative Level 1 documents, plans and registries | English (methodology: Spanish) |
 | `.ai/knowledge/` | Verified, reusable findings (registered nodes) | English |
 | `.ai/handoffs/` | Session continuity records | English |
+| `.ai/prompts/` | Registered prompts: reusable prompts and historical prompts kept byte for byte as evidence, indexed in `.ai/prompts/README.md` | English index; prompts in their original language |
 | `.claude/` | Native Claude Code configuration: entrypoint, rules, skills, settings — routing only | English |
 | `AGENTS.md` | Entrypoint for agents that do not read `.claude/` — routing only | English |
 | `docs/philosophy/` | Governing philosophy and its interpretation | Spanish |
@@ -161,13 +163,23 @@ this table and accepts references to them.
 
 | Path | Intended responsibility | Materialize when |
 |---|---|---|
-| `.ai/prompts/` | Reusable prompts used in teaching or development | A first reusable prompt exists |
 | `.ai/skills/` | Procedures for agents that cannot load native skills | A procedure cannot live as a native skill |
 | `templates/` | Participant templates (assignment, contract, handoff) | Phase 3 content defines a first template |
 | `scripts/setup/` | Participant environment setup and dependency verification | P008-INFRASTRUCTURE-001 |
 | `docs/assets/` | Images and diagrams for documentation | A first asset is needed |
 
 Native skills are the single home for agent procedures (`.claude/skills/`); `.ai/skills/` is not a second registry.
+
+### 4.5 Retired structures
+
+Structures removed from the distributable tree by Owner decision. They stay in Git history and are not re-created
+without a new Owner assignment. Historical records (`.ai/handoffs/`, `CHANGELOG.md`) may keep citing them; active
+documents other than this table may not. The structural check reads the paths in this table, accepts them only in
+historical records and here, and fails if they reappear.
+
+| Path | Former responsibility | Retired by |
+|---|---|---|
+| `projects/thermal_control/` | Thermal Control System exercise (scope README only, never implemented) | Owner direction, P008-RELEASE-001 (2026-12-10); master plan §3 |
 
 ## 5. Context discovery (startup)
 

@@ -1,0 +1,236 @@
+<!doctype html><html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Financial Intelligence Studio · Dashboard & F10 v0.2</title><style>/*
+ * Financial Intelligence Studio — styles.
+ * Visual language from the accepted conceptual mockup v0.1 (through its comparison-safe design
+ * reference): dark navy sidebar, light gray-blue workspace, white panels, blue/teal/amber accents.
+ */
+:root {
+  --nav: #15283e; --nav2: #1e3850; --bg: #eef2f6; --white: #fff; --ink: #172b40; --muted: #5f7185; --line: #e0e7ed;
+  --blue: #24668e; --teal: #147f78; --gold: #b88442; --red: #a64141; --ok: #1d7a4c; --warn: #9a6a1c; --radius: 10px;
+  --focus: #e5b65e;
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 80px; }
+body { margin: 0; font-family: Inter, 'Segoe UI', Arial, sans-serif; font-size: 14px; color: var(--ink); background: var(--bg); }
+button, select, input { font: inherit; }
+button, select, label.button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+h1:focus, h2:focus { outline: none; }
+.sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.skip { position: absolute; left: -999px; top: 8px; background: #fff; padding: 8px 12px; z-index: 10; border-radius: 6px; }
+.skip:focus { left: 8px; }
+code { font-family: Consolas, 'Cascadia Mono', monospace; font-size: .92em; background: #eef3f6; padding: 1px 4px; border-radius: 3px; }
+
+/* shell */
+.shell { display: grid; grid-template-columns: 238px minmax(0, 1fr); min-height: 100vh; }
+aside { background: var(--nav); color: #fff; position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; padding: 24px 14px; overflow: auto; }
+.brand { display: flex; align-items: center; gap: 11px; padding: 4px 8px 22px; }
+.mark { background: #3c819e; border: 1px solid #73acc2; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 9px; font-size: 19px; font-weight: 700; flex: none; }
+.brand strong { font-size: 15px; line-height: 1.25; }
+.brand small { display: block; color: #a5bbc9; font-size: 10px; letter-spacing: 1.4px; margin-top: 5px; }
+.section-label { font-size: 10px; letter-spacing: 1.3px; color: #9eb2c4; margin: 18px 10px 8px; text-transform: uppercase; }
+.navbtn { display: flex; align-items: center; gap: 11px; border: 0; width: 100%; text-align: left; background: none; color: #d9e5ec; padding: 10px; border-radius: 6px; font-size: 13px; margin: 2px 0; min-height: 40px; }
+.navbtn:hover:not(:disabled) { background: #213b53; }
+.navbtn.active { background: #2c536c; color: #fff; box-shadow: inset 3px 0 #65b6cf; font-weight: 600; }
+.navbtn:disabled { color: #7f95a8; cursor: not-allowed; }
+.navicon { width: 19px; flex: none; font-size: 17px; text-align: center; color: #a9d2df; }
+.sidefoot { margin-top: auto; padding: 20px 10px 0; font-size: 11px; color: #a5bbc9; line-height: 1.6; }
+
+.top { background: #fff; border-bottom: 1px solid var(--line); padding: 12px 28px; display: flex; align-items: center; justify-content: space-between; gap: 12px; position: sticky; top: 0; z-index: 3; flex-wrap: wrap; }
+.company { font-weight: 650; font-size: 14px; min-width: 0; }
+.company small { display: block; font-size: 11px; font-weight: 400; color: var(--muted); margin-top: 3px; }
+.toolbar { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.period { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.period label { font-size: 11px; color: var(--muted); }
+.period-note { font-size: 11px; color: var(--muted); max-width: 170px; }
+select { padding: 7px 10px; background: #fff; border: 1px solid #cdd9e2; border-radius: 6px; color: var(--ink); min-height: 36px; }
+select:disabled { background: #f2f5f7; color: #8796a5; cursor: not-allowed; }
+.content { max-width: 1550px; margin: auto; padding: 24px 28px 36px; }
+.content:focus { outline: none; }
+
+/* headings and text */
+.intro { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin: 0 0 16px; }
+.eyebrow { color: #4b6c84; font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 7px; }
+h1 { font-size: 27px; letter-spacing: -.6px; margin: 0 0 6px; font-weight: 660; }
+p { margin: 0; line-height: 1.55; }
+.desc { color: var(--muted); font-size: 13px; }
+.tag { border: 1px solid #b8ccd9; border-radius: 5px; padding: 6px 9px; font-size: 10px; color: #4a6578; white-space: nowrap; letter-spacing: .5px; text-transform: uppercase; }
+.notice { border-left: 3px solid #8ba7ba; padding: 9px 12px; background: #e3ebf1; color: #2f4d62; font-size: 12px; margin-bottom: 14px; line-height: 1.5; }
+.notice.warn { border-color: var(--gold); background: #f8efe1; color: #5b4116; }
+.notice.ok { border-color: var(--ok); background: #e5f3ec; color: #1f4f37; }
+.notice.fail { border-color: var(--red); background: #f7e6e6; color: #5e2222; }
+.scope { font-size: 11px; color: var(--muted); margin: -6px 0 8px; }
+.small { font-size: 11px; color: var(--muted); line-height: 1.5; margin-top: 8px; }
+.muted { color: var(--muted); }
+.empty { color: var(--muted); font-style: italic; padding: 10px 0; }
+.sub { display: block; font-size: 10.5px; color: var(--muted); font-weight: 400; margin-top: 2px; white-space: normal; }
+ul.plain { margin: 6px 0 0; padding-left: 18px; font-size: 12px; line-height: 1.6; }
+.foot { font-size: 11px; color: #6b7d8e; padding: 18px 0 0; }
+
+/* cards and KPIs */
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 17px 18px; min-width: 0; }
+.kpi { padding: 14px 16px; }
+.kpi-label { font-size: 12px; color: var(--muted); font-weight: 550; display: flex; align-items: center; gap: 4px; }
+.kpi-value { font-size: 26px; font-weight: 660; letter-spacing: -.8px; white-space: nowrap; margin: 6px 0; overflow: hidden; text-overflow: ellipsis; }
+.kpi-value.rate { font-size: 36px; }
+.kpi-sub { color: var(--muted); font-size: 11px; line-height: 1.5; }
+.kpi.check.ok { border-color: #9cc9b1; background: #f3faf6; }
+.kpi.check.fail { border-color: #d9a3a3; background: #fbf1f1; }
+.delta { white-space: nowrap; }
+.grid2 { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 14px; margin-bottom: 14px; }
+.grid2.equal { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.full { margin-bottom: 14px; }
+.card + .card.full, .grid2 + .card { margin-bottom: 14px; }
+.cardhead { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+.cardhead h2 { font-size: 15px; margin: 0 0 4px; font-weight: 650; }
+.cardhead p { font-size: 11px; color: var(--muted); }
+.source { font-size: 11px; color: var(--muted); margin-top: 10px; line-height: 1.5; }
+.divider { border-top: 1px solid var(--line); margin: 14px 0; }
+.summaryline { display: flex; justify-content: space-between; gap: 10px; margin: 10px 0; font-size: 12px; }
+.mini { margin: 6px 0; padding: 9px 0; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; font-size: 12px; gap: 10px; }
+.big { font-size: 20px; font-weight: 650; }
+.formula { background: #eef3f6; border-radius: 5px; padding: 10px 12px; font-family: Consolas, 'Cascadia Mono', monospace; font-size: 12px; line-height: 1.6; color: #2f5369; overflow-wrap: anywhere; margin: 8px 0; }
+
+/* bars, legend, charts */
+.barrow { margin: 11px 0; }
+.barlabel { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; margin-bottom: 5px; }
+.barlabel strong { font-weight: 600; text-align: right; }
+.track { height: 8px; background: #e9eff3; border-radius: 3px; overflow: hidden; }
+.fill { height: 100%; border-radius: 3px; background: var(--blue); }
+.legend { display: flex; gap: 13px; font-size: 11px; color: var(--muted); margin: 8px 0 0; flex-wrap: wrap; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+.dot.dash { height: 3px; width: 14px; vertical-align: 3px; }
+.chart { width: 100%; height: auto; display: block; }
+.chart text { font-family: inherit; fill: #5f7185; font-size: 10px; }
+.chartdata { margin-top: 8px; font-size: 12px; }
+.chartdata summary { cursor: pointer; color: var(--blue); font-size: 12px; padding: 4px 0; }
+.pillbar { display: flex; height: 26px; border-radius: 5px; overflow: hidden; margin: 12px 0; color: #fff; font-size: 11px; font-weight: 600; }
+.pillbar span { display: grid; place-items: center; min-width: 0; }
+
+/* tables */
+.tablewrap { overflow-x: auto; max-width: 100%; }
+table { border-collapse: collapse; width: 100%; font-size: 12px; font-variant-numeric: tabular-nums; }
+th, td { padding: 8px 8px; border-bottom: 1px solid #edf1f4; text-align: right; white-space: nowrap; vertical-align: top; }
+thead th { background: #f3f6f8; color: #4e6578; font-weight: 600; border-bottom: 1px solid #dce5ec; white-space: normal; vertical-align: bottom; min-width: 56px; }
+thead th.left, tbody th { text-align: left; }
+tbody th { font-weight: 500; }
+tr:last-child td, tr:last-child th { border-bottom: 0; }
+.total td, .total th { font-weight: 650; background: #eef5f8; border-top: 1px solid #cfdde6; }
+.subtotal td, .subtotal th { font-weight: 600; background: #f7fafb; }
+.group th { background: #f3f6f9; font-size: 11px; font-weight: 650; color: #44627a; text-align: left; letter-spacing: .3px; text-transform: uppercase; }
+.subrow th { padding-left: 22px; }
+tr.inactive th, tr.inactive td { color: #8292a2; }
+tr.current td, tr.current th { background: #fff8e8; }
+table.textcells td, table.textcells th { white-space: normal; text-align: left; min-width: 90px; }
+.eqline { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 10px; padding: 10px 12px; border-radius: 6px; font-size: 12px; }
+.eqline.ok { background: #e9f5ee; }
+.eqline.fail { background: #f8e8e8; }
+
+/* badges and buttons */
+.badge { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: .4px; padding: 2px 6px; border-radius: 4px; vertical-align: 1px; white-space: nowrap; }
+.badge.ok { background: #d7efe2; color: #17603b; }
+.badge.fail { background: #f4d6d6; color: #7c1f1f; }
+.badge.warn { background: #f6e6c8; color: #6a4810; }
+.badge.muted { background: #e8eef2; color: #4d6275; font-weight: 600; }
+.badge.synth { background: #fff1d6; color: #6a4810; margin-left: 6px; }
+.na { color: #6d7f90; font-style: italic; }
+.button { display: inline-block; border: 1px solid #cbd9e3; background: #fff; border-radius: 5px; color: var(--blue); padding: 7px 11px; font-size: 12px; margin-top: 10px; text-decoration: none; }
+.button:hover { background: #f0f6f9; }
+.button.primary { background: var(--blue); color: #fff; border-color: var(--blue); margin-top: 0; font-weight: 600; }
+.button.primary:hover { background: #1d5577; }
+.button.big { font-size: 14px; padding: 11px 16px; margin: 16px 0 8px; }
+.button.disabled { opacity: .55; pointer-events: none; }
+.srcbtn { border: 0; background: none; color: var(--blue); font-size: 13px; padding: 0 3px; line-height: 1; cursor: pointer; border-radius: 3px; }
+.srcbtn:hover { background: #e4eef4; }
+.view-tabs { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
+.view-tabs .button { margin-top: 0; }
+.view-tabs .button.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+.filterbox { display: flex; flex-direction: column; gap: 4px; }
+.filterlabel { font-size: 11px; color: var(--ink); font-weight: 600; }
+.filter { font-size: 12px; max-width: 220px; }
+
+/* ratios */
+.ratio-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 14px; }
+.ratio-list { display: grid; gap: 10px; }
+.ratio { border: 1px solid var(--line); border-radius: 8px; padding: 12px; min-width: 0; }
+.ratio.is-na { background: #f8f9fa; }
+.ratio-head { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+.ratio-head h3 { margin: 0; font-size: 13px; }
+.ratio-value { font-size: 20px; font-weight: 660; white-space: nowrap; }
+.ratio-meta { margin: 6px 0 2px; display: flex; flex-wrap: wrap; gap: 4px; }
+.ratio-meta .badge { white-space: normal; }
+.inputs { margin: 6px 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 4px 12px; font-size: 11px; }
+.inputs div { display: flex; justify-content: space-between; gap: 6px; border-bottom: 1px dotted #dde6ec; padding: 2px 0; }
+.inputs dt { color: var(--muted); }
+.inputs dd { margin: 0; font-variant-numeric: tabular-nums; }
+.interp { font-size: 12px; margin-top: 6px; }
+
+/* lifecycle states */
+.welcome { max-width: 760px; margin: 30px auto; padding: 28px 30px; }
+.steps { line-height: 1.7; font-size: 13px; padding-left: 20px; }
+.loading { display: flex; align-items: center; gap: 12px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; margin-bottom: 14px; font-size: 13px; }
+.spinner { width: 18px; height: 18px; border: 3px solid #cfdde6; border-top-color: var(--blue); border-radius: 50%; animation: spin 0.9s linear infinite; flex: none; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spinner { animation: none; } }
+.rejection { border-color: #d9a3a3; margin-bottom: 14px; }
+.rejection h2 { color: #7c1f1f; font-size: 17px; margin: 0 0 8px; }
+.rejection p { font-size: 12.5px; margin-bottom: 8px; }
+.actions { margin-top: 12px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.actions .button { margin-top: 0; }
+
+/* lineage dialog */
+dialog { border: 1px solid var(--line); border-radius: 12px; padding: 0; width: min(860px, calc(100vw - 24px)); max-height: calc(100vh - 40px); color: var(--ink); }
+dialog::backdrop { background: rgba(21, 40, 62, .45); }
+.dlg-head { position: sticky; top: 0; background: #fff; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 14px 18px; border-bottom: 1px solid var(--line); }
+.dlg-head h2 { font-size: 16px; margin: 0; }
+.dlg-head .button { margin-top: 0; }
+#lineage-body { padding: 14px 18px 18px; }
+#lineage-body h3 { font-size: 13px; margin: 14px 0 4px; }
+.lin-value { font-size: 22px; font-weight: 660; margin: 6px 0; }
+
+/* responsive */
+@media (max-width: 1100px) {
+  .shell { grid-template-columns: 205px minmax(0, 1fr); }
+  .content { padding: 20px; }
+  .top { padding: 12px 20px; }
+  .kpi-value { font-size: 22px; }
+  .grid2, .ratio-groups { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  .shell { display: block; }
+  aside { position: relative; height: auto; padding: 10px; display: block; }
+  .brand { padding: 6px 8px; }
+  .section-label, .sidefoot { display: none; }
+  #nav { display: flex; overflow-x: auto; gap: 4px; }
+  .navbtn { min-width: max-content; width: auto; padding: 8px; }
+  .top { position: relative; padding: 12px; }
+  .toolbar { width: 100%; }
+  .content { padding: 14px; }
+  .intro { align-items: flex-start; }
+  .intro .tag { display: none; }
+  h1 { font-size: 22px; }
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid2, .grid2.equal { grid-template-columns: 1fr; }
+  .kpi-value { font-size: 19px; }
+  .card { padding: 13px; }
+  .welcome { margin: 10px 0; padding: 18px; }
+}
+@media print { aside, .top, .srcbtn, .chartdata { display: none; } .shell { display: block; } }
+
+.forecast-controls{display:flex;gap:20px;flex-wrap:wrap;align-items:end}.field{display:grid;gap:6px}.field label{font-size:12px;color:var(--muted);font-weight:600}.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:18px 0 14px;overflow:auto}.tabs button{border:0;background:transparent;padding:12px 18px;color:var(--muted);white-space:nowrap;border-bottom:3px solid transparent}.tabs button[aria-selected=true]{border-color:var(--blue);color:var(--blue);font-weight:650}.plot{width:100%;height:auto;display:block}.plot text{font-family:inherit;font-size:11px;fill:var(--muted)}.pending{color:var(--muted)}.legend2{display:flex;gap:18px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:12px 0}.legend2 i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:6px}.tablewrap{overflow:auto}.fc-table{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}.fc-table th,.fc-table td{padding:10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}.fc-table th:first-child,.fc-table td:first-child{text-align:left}.fc-table th{background:#f3f6f8;color:var(--muted)}.formula2{padding:14px;background:#f0f5f8;border-radius:6px;font-family:Consolas,monospace;overflow-wrap:anywhere}.pill{font-size:11px;color:#795722;background:#f8efe1;padding:5px 8px;border-radius:4px}.diag{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.diag .card{min-height:160px}.blankplot{height:95px;background:repeating-linear-gradient(to bottom,transparent 0,transparent 23px,#e7edf1 24px);display:grid;place-items:center;color:var(--muted);font-size:12px}.navbtn:disabled{opacity:.75}.statusrow{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.statusrow:last-child{border:0}.viewnote{margin:10px 0;color:var(--muted);font-size:12px}.btn2{background:#24668e;border:0;color:white;border-radius:6px;padding:9px 14px}.btn2.secondary{background:#fff;color:#24668e;border:1px solid #cdd9e2}@media(max-width:720px){.diag{grid-template-columns:1fr}.forecast-controls{gap:12px}.field{max-width:100%}.field select{max-width:100%}.tabs button{padding:10px}.intro{flex-wrap:wrap}.kpi-value{font-size:21px}.top{position:relative}.fc-table{min-width:500px}}
+[hidden]{display:none!important}.shell{grid-template-columns:214px minmax(0,1fr)}.shell.compact{grid-template-columns:66px minmax(0,1fr)}aside{padding:12px 10px}.brand{padding:4px 2px 12px;gap:8px}.brand strong{font-size:12px}.brand .mark{display:none}#collapse{background:#24475e;color:white;border:1px solid #426278;border-radius:6px;width:34px;height:34px;flex:none}.compact .brand>div,.compact .section-label,.compact .sidefoot{display:none}.compact .navbtn{font-size:0;justify-content:center;padding:8px}.compact .navicon{font-size:17px}.navbtn{min-height:32px;padding:7px 8px;font-size:12px}.section-label{margin:13px 5px 4px;font-size:9px}.top{padding:9px 18px;min-height:53px}.content{max-width:none;margin:0;padding:14px 18px 10px}.intro{margin-bottom:10px;align-items:center}h1{font-size:24px;margin-bottom:2px}.eyebrow{margin-bottom:3px}.notice{padding:6px 10px;margin-bottom:8px;font-size:11px}.card{padding:12px 14px;border-radius:8px}.cardhead{margin-bottom:7px}.cardhead h2{font-size:14px}.cardhead p{font-size:11px}.kpis{gap:8px;margin-bottom:9px}.kpi{padding:10px 12px}.kpi-value{font-size:23px;margin:3px 0}.kpi-label,.kpi-sub{font-size:11px}.full,.grid2{margin-bottom:9px}.forecast-controls{gap:14px;align-items:center}.field{gap:3px}.field select{min-height:32px;padding:5px 8px}.viewnote{margin:6px 0 0;font-size:11px}.tabs{margin:6px 0 9px}.tabs button{padding:8px 14px}.statusrow{padding:5px 0;font-size:12px}.formula2{padding:7px;margin:5px 0}.fc-table th,.fc-table td{padding:6px 8px;font-size:11px}.legend2{margin:5px 0;gap:12px}.diag .card{min-height:112px}.blankplot{height:68px}.foot{padding:6px 0;font-size:10px}.grid2,.diag{gap:9px}.plot{max-height:245px}.dash-kpis{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin-bottom:10px}.dash-kpis .kpi-value{font-size:22px}.dash-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr) minmax(0,.85fr);gap:10px;align-items:stretch}.wide2{grid-column:span 2}.dash-grid .card{margin:0}.dash-grid h2{margin:0 0 4px;font-size:14px}.dash-grid .barrow{margin:8px 0}.dash-grid .barlabel{font-size:11px}.dash-grid .summaryline{margin:7px 0}.dash-grid .mini{margin:2px 0;padding:6px 0}.dash-grid .plot{height:190px;max-height:none}.dash-grid .small{margin-top:5px}.dash-grid .fc-table td,.dash-grid .fc-table th{padding:5px 6px}.f10-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:9px;align-items:stretch}.f10-grid>.card{margin:0}.f10-grid .plot{max-height:260px}.f10-grid .notice{grid-column:1/-1;margin:0}.f10-grid .fc-table{min-width:0}.f10-grid .fc-table th,.f10-grid .fc-table td{padding:7px 5px}.f10-grid .legend2{font-size:10px}.forecast-meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:9px}.forecast-meta .kpi-value{font-size:20px}.forecast-meta .kpi-sub{font-size:10px}.model-grid{display:grid;grid-template-columns:1fr 1fr 1.15fr;gap:9px}.model-grid .diag{display:grid;grid-template-columns:1fr;gap:7px}.model-grid .diag .card{min-height:85px;padding:8px 10px}.model-grid .blankplot{height:40px}.model-grid>.full{grid-column:1/-1;margin:0!important}.tag{font-size:10px}.demo-label{color:#81551f;font-size:11px;font-weight:600}.dash-grid .mini strong{font-size:19px}.dash-grid .mini span{font-size:11px}.dash-grid .source{font-size:10px;margin-top:5px}.dash-grid .cardhead{min-height:34px}.dash-grid .track{height:6px}.dash-grid .barlabel strong{white-space:nowrap}.dash-grid .tablewrap{max-width:100%}
+@media(min-width:1600px){.content{padding:18px 24px}.dash-grid .plot{height:235px}.dash-grid .fc-table td{padding:8px}.dash-grid .card{padding:15px 18px}.f10-grid .plot{max-height:300px}}
+@media(max-width:1250px){.dash-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}.dash-grid{grid-template-columns:1.3fr 1fr}.wide2{grid-column:1/-1}.model-grid{grid-template-columns:1fr 1fr}.model-grid .diag{grid-column:1/-1;grid-template-columns:repeat(3,1fr)}.f10-grid{grid-template-columns:1fr}.f10-grid .plot{max-height:210px}}
+@media(max-width:800px){.shell,.shell.compact{grid-template-columns:54px minmax(0,1fr)}aside{padding:8px 5px}.brand>div,.section-label,.sidefoot{display:none}.navbtn{font-size:0;justify-content:center}.navicon{font-size:16px}.content{padding:10px}.top{padding:9px}.dash-kpis,.forecast-meta{grid-template-columns:repeat(2,minmax(0,1fr))}.dash-grid,.model-grid,.grid2,.f10-grid{grid-template-columns:1fr}.wide2,.model-grid .diag{grid-column:auto}.model-grid .diag{grid-template-columns:1fr}.dash-grid .fc-table{min-width:540px}.f10-grid .fc-table{min-width:480px}.forecast-controls{gap:8px}.period-note{display:none}.toolbar{gap:5px}.kpi-value{font-size:19px}.intro{align-items:start;flex-wrap:wrap}.dash-grid .plot{height:auto}.card{padding:10px}.forecast-meta .kpi-value{font-size:18px}}
+</style></head><body><div class="shell"><aside><div class="brand"><button id="collapse" aria-label="Contraer navegación" title="Contraer navegación" aria-expanded="true">☰</button><div class="mark">F</div><div><strong>Financial<br>Intelligence Studio</strong><small>P008 · ACADEMY</small></div></div><nav aria-label="Ambientes de análisis" id="nav"></nav><div class="sidefoot">REFERENCIA CONCEPTUAL v0.2<br>F01 y F10 navegables. Los demás ambientes son contexto.</div></aside><main><header class="top"><div class="company">P008 Manufacturing<small>Caso educativo sintético · MXN</small></div><div class="toolbar"><span id="dashContext" hidden>Ejercicio de muestra: 2026 · Anual · MXN</span><span class="period-note">Pronósticos: frecuencia mensual y corte independiente del selector financiero.</span><span class="tag">Mockup · no operativo</span></div></header><div class="content"><section id="dashboard" hidden></section><div id="forecast"><div class="intro"><div><div class="eyebrow">Diagnóstico financiero / F10</div><h1>Pronósticos financieros</h1><p class="desc">Análisis de series de tiempo, estimación y evaluación de modelos.</p></div><span class="pill">Contrato candidato</span></div><div class="notice">Referencia de diseño: no estima modelos ni contiene cifras históricas o pronósticos del caso. Los resultados se muestran como pendientes. Las convenciones estadísticas están sujetas a validación y aceptación.</div><section class="card full"><div class="forecast-controls"><div class="field"><label for="series">Serie financiera</label><select id="series"><option>Ventas netas</option><option>Costo de ventas</option><option>Gastos de operación</option></select></div><div class="field"><label for="horizon">Horizonte</label><select id="horizon"><option value="3">3 meses</option><option value="6" selected>6 meses</option></select></div><div class="field"><label>Ventana candidata de estimación</label><strong>Ene 2023 – Dic 2026</strong><span class="muted">48 observaciones · cierre dic 2026</span></div><button class="btn2 secondary" id="source">Origen de la serie ⓘ</button></div><p class="viewnote">2022 se conserva en el historial financiero y se excluye provisionalmente de la estimación por el arranque de la empresa. Los selectores de F10 no modifican los estados financieros.</p></section><div class="tabs" role="tablist" aria-label="Análisis econométrico"><button role="tab" id="t0" aria-controls="panel" aria-selected="true">Pronóstico</button><button role="tab" id="t1" aria-controls="panel" aria-selected="false" tabindex="-1">Modelo</button><button role="tab" id="t2" aria-controls="panel" aria-selected="false" tabindex="-1">Validación</button></div><section id="panel" role="tabpanel" aria-labelledby="t0" tabindex="0"></section><div class="foot">Financial Intelligence Studio · Mockup v0.2 · Propuesta UI/UX · No constituye evidencia estadística.</div></div></div></main></div><dialog id="dlg"><div class="dlg-head"><h2>Origen de la serie</h2><button class="button" id="close">Cerrar</button></div><div id="origin" style="padding:14px"></div></dialog><script>
+const nav=[['Inteligencia ejecutiva','Dashboard ejecutivo','Ventas y rentabilidad','Costos y gastos'],['Estados financieros','Estado de resultados','Balance general','Flujo de efectivo'],['Diagnóstico financiero','Razones financieras','TREMA y WACC','Pronósticos financieros'],['Información del caso','Caso de negocio']];document.querySelector('#nav').innerHTML=nav.map(g=>'<div class="section-label">'+g[0]+'</div>'+g.slice(1).map(x=>'<button class="navbtn '+(x==='Pronósticos financieros'?'active':'')+'" '+(x==='Pronósticos financieros'?'aria-current="page" data-view="forecast"':x==='Dashboard ejecutivo'?'data-view="dashboard"':'disabled title="Fuera de este mockup"')+'><span class="navicon">'+(x==='Pronósticos financieros'?'↗':'·')+'</span>'+x+'</button>').join('')).join('');
+let tab=0;const s=document.querySelector('#series'),h=document.querySelector('#horizon'),panel=document.querySelector('#panel');const head=(a,b)=>`<div class="cardhead"><div><h2>${a}</h2><p class="desc">${b}</p></div></div>`;const kpi=(a,b,c)=>`<div class="card kpi"><div class="kpi-label">${a}</div><div class="kpi-value">${b}</div><div class="kpi-sub">${c}</div></div>`;const table=(headers,rows)=>`<div class="tablewrap"><table class="fc-table"><thead><tr>${headers.map(x=>`<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;const dash='—';function render(){let n=+h.value,series=s.value,orig=n===3?10:7;panel.setAttribute('aria-labelledby','t'+tab);if(tab===0){let end=n===3?'Mar 2027':'Jun 2027';panel.innerHTML=`<div class="kpis">${kpi('Modelo seleccionado','Pendiente','Orden ARIMA por estimar')}${kpi('Método preferente','Pendiente','ARIMA o referencia estadística')}${kpi('Horizonte',n+' meses','Ene 2027 – '+end)}${kpi('Estado','Sin estimar','Mockup de diseño')}</div><div class="card full">${head(series+' · Historia y pronóstico','Frecuencia mensual · MXN · esquema visual sin valores')}<svg class="plot" viewBox="0 0 850 250" role="img" aria-label="Esquema sin valores: historial de 2022 a 2026 y espacio reservado para pronóstico 2027"><rect x="45" y="25" width="140" height="184" fill="#f8efe1"/><rect x="690" y="25" width="140" height="184" fill="#e7f2ef"/>${[45,85,125,165,205].map(y=>`<line x1="45" x2="830" y1="${y}" y2="${y}" stroke="#dce5ec"/>`).join('')}<line x1="690" x2="690" y1="25" y2="210" stroke="#8798a8" stroke-dasharray="5 4"/><text x="115" y="18" text-anchor="middle">Arranque</text><text x="435" y="18" text-anchor="middle">Ventana de estimación</text><text x="760" y="18" text-anchor="middle">Pronóstico</text><text x="435" y="125" text-anchor="middle">Serie histórica por cargar</text><text x="760" y="118" text-anchor="middle">Por estimar</text><text x="760" y="135" text-anchor="middle">${n} meses</text><text x="45" y="230">2022</text><text x="185" y="230">2023</text><text x="353" y="230">2024</text><text x="521" y="230">2025</text><text x="655" y="230">2026</text><text x="830" y="230" text-anchor="end">${end}</text></svg><div class="legend2"><span><i style="background:#24668e"></i>Historia</span><span><i style="background:#147f78"></i>Pronóstico</span><span><i style="background:#a5c9bf;height:10px"></i>Intervalos 80 % / 95 % si disponibles</span></div></div><div class="card full">${head('Pronóstico mensual','Mediana en escala original · importes en MXN · método identificado por fila')}${table(['Mes objetivo','Pronóstico','LI 80 %','LS 80 %','LI 95 %','LS 95 %','Método'],Array.from({length:n},(_,i)=>['2027-'+String(i+1).padStart(2,'0'),dash,dash,dash,dash,dash,'Pendiente']))}</div><div class="notice">El método preferente se determinará con evaluación cronológica y diagnóstico. No se garantiza que ARIMA supere al método ingenuo estacional.</div>`}else if(tab===1){panel.innerHTML=`<div class="grid2 equal"><div class="card">${head('Identificación del modelo','Configuración candidata, no adoptada')}<div class="formula2">w(t) = ln(y(t)) − ln(y(t−12))</div>${[['Familia','ARIMA(p,0,q)(0,1,0)₁₂'],['Selección','AICc · órdenes bajos'],['Estimación','Pendiente de viabilidad'],['Observaciones efectivas','36 (ventana completa propuesta)']].map(r=>`<div class="statusrow"><span>${r[0]}</span><strong>${r[1]}</strong></div>`).join('')}</div><div class="card">${head('Modelo seleccionado','Resultados pendientes')}${['Orden','Coeficientes y errores estándar','Deriva / media','Varianza residual','Log-verosimilitud','AICc / BIC','Convergencia'].map(x=>`<div class="statusrow"><span>${x}</span><span class="pending">—</span></div>`).join('')}</div></div><div class="diag">${['ACF de la serie transformada','PACF de la serie transformada','ACF de residuos'].map(x=>`<div class="card">${head(x,'Diagnóstico')}<div class="blankplot">Por estimar</div></div>`).join('')}</div><div class="card full" style="margin-top:14px">${head('Selección de candidatos y diagnóstico','Sin resultados precalculados')}${table(['Orden','Convergencia','AICc','BIC','Admisibilidad'],[['Por estimar',dash,dash,dash,dash]])}<div class="statusrow"><span>Ljung–Box · raíces AR/MA · residuos</span><span>Pendiente</span></div></div>`}else{panel.innerHTML=`<div class="kpis">${kpi('Horizonte',n+' meses','Evaluación por horizonte')}${kpi('Orígenes previstos',orig,'Ventanas expansivas')}${kpi('RMSE relativo','—','Respecto al ingenuo estacional')}${kpi('Método preferente','Pendiente','No hay evaluación ejecutada')}</div><div class="card full">${head('Comparación fuera de muestra','MAE y RMSE en MXN · mismo horizonte y mismos orígenes')}${table(['Método','MAE','RMSE','MAPE','Cobertura 80 %','Cobertura 95 %'],['ARIMA','Ingenuo','Ingenuo estacional'].map(x=>[x,dash,dash,dash,dash,dash]))}<p class="small">Los intervalos y su cobertura se presentan únicamente si el método los sustenta. Los orígenes pueden compartir observaciones; la evidencia es limitada.</p></div><div class="card full">${head('Evaluación cronológica','Esquema de ventanas expansivas · sin fuga de información')}<svg class="plot" viewBox="0 0 800 175" role="img" aria-label="Tres ventanas expansivas de entrenamiento y validación"><text x="130" y="18">Entrenamiento</text><text x="570" y="18">Validación</text>${[0,1,2].map(i=>`<text x="8" y="${53+i*42}">Origen ${i+1}</text><rect x="110" y="${34+i*42}" width="${420+i*20}" height="25" rx="4" fill="#24668e"/><rect x="${530+i*20}" y="${34+i*42}" width="${n*20}" height="25" rx="4" fill="#b88442"/>`).join('')}<text x="110" y="168">2023</text><text x="530" y="168">Dic 2025</text></svg></div><div class="notice">El ajuste, la selección y las métricas quedan pendientes de la comprobación de viabilidad. Un fallo econométrico no debe afectar F01–F09.</div>`}}
+const tabs=[...document.querySelectorAll('[role=tab]')];function choose(i){tab=i;tabs.forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});render()}tabs.forEach((b,i)=>{b.onclick=()=>choose(i);b.onkeydown=e=>{let j=e.key==='ArrowRight'?(i+1)%3:e.key==='ArrowLeft'?(i+2)%3:e.key==='Home'?0:e.key==='End'?2:null;if(j!==null){e.preventDefault();choose(j);tabs[j].focus()}}});s.onchange=h.onchange=()=>render();document.querySelector('#source').onclick=()=>{document.querySelector('#origin').innerHTML='<p><strong>'+s.value+'</strong></p><p>'+(['Suma mensual de Sales.net_sales.','Suma mensual de Sales.cost_of_goods_sold.','Suma mensual de Expenses.amount para cuentas con destino OPERATING_EXPENSE; excluye conversión de planta.'][s.selectedIndex])+'</p><p class="small">Fuente conceptual: modelo financiero validado existente. F10 no debe releer ni recalcular el Excel por separado.</p>';document.querySelector('#dlg').showModal()};document.querySelector('#close').onclick=()=>document.querySelector('#dlg').close();render();
+const demo={sales:[2.4,2.5,2.7,2.5,2.8,2.6,2.7,2.9,2.8,3.0,3.1,2.8],gross:[.8,.85,.92,.86,.95,.89,.91,.99,.95,1.02,1.05,.96],net:[.19,.21,.24,.21,.26,.23,.25,.29,.27,.3,.32,.28]};
+const fmt=x=>'$'+x.toFixed(2)+' M';const sum=a=>a.reduce((x,y)=>x+y,0);const total=sum(demo.sales),gross=sum(demo.gross),net=sum(demo.net);const products=[['Producto A',.24,.32],['Producto B',.20,.35],['Producto C',.16,.31],['Producto D',.14,.36],['Producto E',.11,.33],['Producto F',.09,.34],['Producto G',.06,.30]];const bar=(name,v,max,color,label)=>`<div class="barrow"><div class="barlabel"><span>${name}</span><strong>${label}</strong></div><div class="track"><div class="fill" style="width:${v/max*100}%;background:${color}"></div></div></div>`;
+function demoChart(){return `<svg class="plot" viewBox="0 0 660 210" role="img" aria-label="Gráfica ilustrativa de ventas y utilidades mensuales">${[0,1,2,3,4].map(i=>`<line x1="34" x2="650" y1="${180-i*40}" y2="${180-i*40}" stroke="#e0e7ed"/><text x="5" y="${184-i*40}">${i} M</text>`).join('')}${demo.sales.map((v,i)=>{let x=43+i*50;return [v,demo.gross[i],demo.net[i]].map((a,j)=>`<rect x="${x+j*12}" y="${180-a*40}" width="10" height="${a*40}" rx="1" fill="${['#24668e','#147f78','#b88442'][j]}"><title>${['Ventas','Utilidad bruta','Utilidad neta'][j]}: ${fmt(a)}</title></rect>`).join('')+`<text x="${x+16}" y="199" text-anchor="middle">${['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'][i]}</text>`}).join('')}</svg><div class="legend2"><span><i style="background:#24668e"></i>Ventas netas</span><span><i style="background:#147f78"></i>Utilidad bruta</span><span><i style="background:#b88442"></i>Utilidad neta</span></div>`}
+function renderDashboard(){document.querySelector('#dashboard').innerHTML=`<div class="intro"><div><div class="eyebrow">Inteligencia ejecutiva / F01</div><h1>Dashboard ejecutivo</h1><p class="desc">Desempeño comercial, rentabilidad, liquidez y costo de capital.</p></div><span class="tag">Datos ilustrativos · MXN</span></div><div class="notice">Referencia visual: cifras ficticias independientes del Excel del ejercicio. No son resultados de A ni B. Los filtros y la carga del libro pertenecen a la aplicación final.</div><div class="dash-kpis">${[['Ventas netas',fmt(total),'Ingresos del periodo'],['Costo de ventas',fmt(total-gross),'Costo directo y conversión'],['Utilidad bruta',fmt(gross),'Ventas menos costo'],['Margen bruto',(gross/total*100).toFixed(1)+' %','Sobre ventas netas'],['Gastos de operación',fmt(5.4),'Excluye conversión'],['Utilidad de operación',fmt(gross-5.4),'EBIT'],['Utilidad neta',fmt(net),'Resultado del periodo'],['Efectivo al cierre',fmt(4.2),'Saldo ilustrativo']].map(r=>kpi(...r)).join('')}</div><div class="dash-grid"><div class="card">${head('Evolución de ventas y rentabilidad','Doce meses · MXN')}${demoChart()}</div><div class="card">${head('Participación por categoría','% de ventas netas')}${[['Mobiliario de oficina',40,'#24668e'],['Almacenamiento',38,'#147f78'],['Accesorios',22,'#b88442']].map(r=>bar(r[0],r[1],100,r[2],r[1]+' % · '+fmt(total*r[1]/100))).join('')}<div class="divider"></div><div class="summaryline"><span>Efectivo al cierre</span><strong>$4.20 M</strong></div><div class="summaryline"><span>Cierre comparable</span><strong>$3.30 M</strong></div></div><div class="card">${head('Costo de capital','Tasas anuales ilustrativas')}<div class="mini"><span>TREMA nominal</span><strong>15.80 %</strong></div><div class="mini"><span>WACC efectivo</span><strong>13.20 %</strong></div><div class="mini"><span>ROE contable</span><strong>28.40 %</strong></div><p class="source">Tasas de referencia separadas del rendimiento contable.</p></div><div class="card wide2">${head('Ventas y utilidad por producto','Siete productos · detalle completo')}${table(['Producto','Unidades','Ventas','Costo','Utilidad bruta','Margen','% ventas'],products.map((r,i)=>[r[0], '—',fmt(total*r[1]),fmt(total*r[1]*(1-r[2])),fmt(total*r[1]*r[2]),(r[2]*100).toFixed(1)+' %',(r[1]*100).toFixed(0)+' %']))}<p class="source">La tabla final conserva unidades, importes exactos y total del modelo financiero. Muestra visual sin reconciliación contable.</p></div><div class="card">${head('Composición de gastos','Grupos y principales cuentas')}${[['Administración',2.6],['Comercialización',2.7],['Otros',.1]].map(r=>bar(r[0],r[1],5.4,'#b88442',fmt(r[1]))).join('')}<div class="divider"></div><p class="small">Principales cuentas (muestra)</p>${[['Nómina administrativa',1.9],['Nómina de ventas',1.5],['Fletes',.8],['Publicidad',.4],['Honorarios',.3]].map(r=>bar(r[0],r[1],1.9,'#c9a06e',fmt(r[1]))).join('')}</div></div><div class="foot">Financial Intelligence Studio · Mockup v0.2 · Las cifras son exclusivamente ilustrativas.</div>`}
+const oldRender=render;render=function(){oldRender();const children=[...panel.children];if(tab===0){children[0].className='forecast-meta';const grid=document.createElement('div');grid.className='f10-grid';children.slice(1).forEach(el=>grid.append(el));panel.append(grid)}else if(tab===1){const grid=document.createElement('div');grid.className='model-grid';const first=children[0];[...first.children].forEach(el=>grid.append(el));first.remove();children.slice(1).forEach(el=>grid.append(el));panel.append(grid)}else{const grid=document.createElement('div');grid.className='f10-grid';children.slice(1).forEach(el=>grid.append(el));panel.append(grid);children[0].className='forecast-meta'}};
+function go(view){document.querySelector('#dashboard').hidden=view!=='dashboard';document.querySelector('#forecast').hidden=view!=='forecast';document.querySelector('#dashContext').hidden=view!=='dashboard';document.querySelector('.period-note').hidden=view==='dashboard';document.querySelectorAll('[data-view]').forEach(b=>{b.classList.toggle('active',b.dataset.view===view);if(b.dataset.view===view)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});window.scrollTo(0,0)}
+document.querySelectorAll('.navbtn').forEach((b,i)=>{b.title=b.textContent.trim();b.setAttribute('aria-label',b.textContent.trim());b.querySelector('.navicon').textContent=['▦','▤','▥','▤','▣','↔','%','◇','↗','▧'][i]||'·';if(b.dataset.view)b.addEventListener('click',()=>go(b.dataset.view))});document.querySelector('#collapse').onclick=()=>{const compact=document.querySelector('.shell').classList.toggle('compact');document.querySelector('#collapse').setAttribute('aria-expanded',String(!compact));document.querySelector('#collapse').setAttribute('aria-label',compact?'Expandir navegación':'Contraer navegación')};renderDashboard();render();go('dashboard');
+</script></body></html>

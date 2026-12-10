@@ -7,9 +7,12 @@
       1. Required foundation files exist.
       2. No nested Git repositories.
       3. No empty directories (no placeholders).
-      4. Deferred structures (governance section 4.4) are not silently materialized.
+      4. Deferred structures (governance section 4.4) are not silently materialized; retired structures
+         (section 4.5) are absent.
       5. Native configuration: .claude/settings.json parses as JSON; every skill has valid front matter.
       6. Internal references in Markdown files resolve (relative links and backticked repository paths).
+         Retired structures are accepted only in historical records (.ai/handoffs/, CHANGELOG.md) and in the
+         governance table that declares them.
       7. Knowledge registry consistency: every node under .ai/knowledge/ is registered.
 
     Exit codes: 0 = all checks passed, 1 = at least one check failed, 2 = the script could not run.
@@ -88,7 +91,7 @@ $required = @(
     '.ai/governance/knowledge_registry.md',
     'docs/philosophy/governing_philosophy.md', 'docs/guides/opening_an_exercise_in_claude_code.md',
     'workshops/beyond_the_prompt/README.md',
-    'projects/thermal_control/README.md', 'projects/financial_accounting/README.md',
+    'projects/financial_accounting/README.md',
     'projects/financial_accounting/CLAUDE.md', 'projects/financial_accounting/.claude/settings.json',
     'scripts/README.md',
     'scripts/validation/check_repository_structure.ps1', 'scripts/validation/check_public_content.ps1'
@@ -120,6 +123,20 @@ if (Test-Path -LiteralPath $governancePath) {
         if ($inSection -and $line -match '^#{2,3}\s') { break }
         if ($inSection -and $line -match '^\|\s*`([^`]+)`\s*\|') { $deferred += $Matches[1] }
     }
+}
+$retired = @()
+if (Test-Path -LiteralPath $governancePath) {
+    $inSection = $false
+    foreach ($line in (Get-Content -LiteralPath $governancePath -Encoding UTF8)) {
+        if ($line -match '^###\s+4\.5\s') { $inSection = $true; continue }
+        if ($inSection -and $line -match '^#{2,3}\s') { break }
+        if ($inSection -and $line -match '^\|\s*`([^`]+)`\s*\|') { $retired += $Matches[1] }
+    }
+}
+if ($retired.Count -gt 0) {
+    $present = @($retired | Where-Object { Test-RepoPath $_ })
+    if ($present.Count -eq 0) { Write-Pass "Retired structures absent ($($retired.Count))" }
+    else { foreach ($p in $present) { Write-Fail "Retired structure present again: $p" } }
 }
 if ($deferred.Count -gt 0) {
     $materialized = @($deferred | Where-Object { Test-RepoPath $_ })
@@ -203,6 +220,12 @@ foreach ($rel in $markdown) {
         $isDeferred = $false
         foreach ($d in $deferred) { if ($clean.StartsWith($d.TrimEnd('/'))) { $isDeferred = $true } }
         if ($isDeferred) { continue }
+        # Historical records, and the governance table that declares the retirement, may cite retired paths.
+        $isHistorical = ($rel -like '.ai/handoffs/*') -or ($rel -eq 'CHANGELOG.md') -or
+            ($rel -eq '.ai/governance/project_architecture_governance.md')
+        $isRetired = $false
+        foreach ($r in $retired) { if (($clean + '/').StartsWith($r.TrimEnd('/') + '/')) { $isRetired = $true } }
+        if ($isHistorical -and $isRetired) { continue }
         if ((Test-Ignored $clean) -or (Test-Ignored ($clean + '/'))) { continue }
         $broken++
         Write-Fail "Unresolved reference in ${rel}: $ref"

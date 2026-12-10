@@ -7,7 +7,8 @@
 | Fecha | 10 de diciembre de 2026 |
 | Duración | Cuatro horas |
 | Sede | IA Center, Ciudad Juárez, México |
-| Estado del material | En preparación — ver `PROJECT_MANIFEST.md` |
+| Presentación vigente | [P008_Governed_AI_Academy_Presentation_v1.14.html](P008_Governed_AI_Academy_Presentation_v1.14.html) (v1.14) |
+| Estado del material | Ver `PROJECT_MANIFEST.md` |
 
 ## Propósito
 
@@ -15,16 +16,26 @@ Mostrar que trabajar con un agente de IA va más allá de escribir buenos prompt
 funciona mejor cuando tiene dirección humana clara, contexto persistente, contratos verificables, validación con
 evidencia y continuidad del conocimiento entre sesiones.
 
-## Ejercicios del taller
+## Ejercicio del taller
 
-Los ejercicios son vehículos para practicar el desarrollo gobernado; no son el objetivo principal del taller.
+El ejercicio es un vehículo para practicar el desarrollo gobernado; no es el objetivo principal del taller.
 
 | Ejercicio | Qué enseña | Ubicación |
 |---|---|---|
-| Sistema de control térmico | Desarrollo de ingeniería gobernado con una simulación de control de temperatura PID | `projects/thermal_control/` |
-| Sistema de contabilidad financiera | Desarrollo gobernado de un dominio de negocio: estados financieros a partir de transacciones sintéticas | `projects/financial_accounting/` |
+| Financial Intelligence Studio | Desarrollo gobernado de un dominio de negocio: estados financieros, razones, TREMA y WACC a partir de un caso sintético; extensión de pronóstico ARIMA propuesta | `projects/financial_accounting/` |
 
-Ninguno de los dos está implementado todavía.
+La aplicación no está implementada en este repositorio.
+
+## Presentación y evidencia
+
+| Archivo | Contenido |
+|---|---|
+| [P008_Governed_AI_Academy_Presentation_v1.14.html](P008_Governed_AI_Academy_Presentation_v1.14.html) | Presentación del taller, autocontenida: se abre en un navegador sin servidor ni conexión. Incluye el caso de negocio, las dos implementaciones originales del primer experimento comparativo, el prompt común, el estudio comparativo y los códigos QR del repositorio y de contacto del expositor |
+| [evidence/P008_Financial_Intelligence_Studio_Comparative_Study_v1.0.html](evidence/P008_Financial_Intelligence_Studio_Comparative_Study_v1.0.html) | Estudio comparativo v1.0 del primer experimento (implementación aislada frente a gobernada), evidencia histórica |
+
+Las implementaciones incrustadas son la evidencia original de la primera entrega y no se modifican. Ningún archivo de
+esta carpeta se copia a los espacios de implementación de una comparación. Licencias por componente, incluidas las
+exclusiones (fotografía del expositor, logotipos y capturas de producto): [LICENSE-DOCS.md](../../LICENSE-DOCS.md).
 
 ## Requisitos para participantes
 

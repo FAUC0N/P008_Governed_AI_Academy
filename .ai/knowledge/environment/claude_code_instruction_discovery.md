@@ -53,7 +53,7 @@ shell commands. User-level instructions also load in every session.
 | Category | environment |
 | Evidence | Official Claude Code documentation (memory, settings, permissions and skills pages at code.claude.com/docs), consulted 2026-12-09 |
 | Verification status | **VERIFIED** for instruction, rule and skill loading and the exercise-settings Read deny in `projects/financial_accounting/` (2026-12-10); root-settings non-inheritance still **DOCUMENTED** only |
-| Pending observation | Root-level fresh session; root settings non-inheritance; `projects/thermal_control/` once it has its own entrypoint |
+| Pending observation | Root-level fresh session; root settings non-inheritance |
 | Applicability | Claude Code as documented on the consultation date; re-verify after major Claude Code updates |
 | Related authorities | `.ai/governance/project_architecture_governance.md` §3.4, §14 |
 | Maintainer | Agent executing the next activity that touches native configuration |

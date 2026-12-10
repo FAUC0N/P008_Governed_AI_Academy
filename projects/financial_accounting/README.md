@@ -2,7 +2,7 @@
 
 | Dato | Valor |
 |---|---|
-| Estado | Base financiera, caso sintético (P008-FINANCE-001), especificación integrada, mockup aceptado y referencia de diseño (P008-FINANCE-002) **materializados**; aplicación **no implementada** |
+| Estado | Base financiera, caso sintético (P008-FINANCE-001), especificación integrada, mockup aceptado y referencia de diseño (P008-FINANCE-002) **materializados**; aplicación **no implementada**. Conocimiento ARIMA, contrato de pronóstico y mockup Dashboard/F10 v0.2: **candidatos no normativos**, diferidos a P008-FINANCE-003 |
 | Gobernanza | Nivel 2 (ejercicio). Punto de entrada [CLAUDE.md](CLAUDE.md); contratos en la [especificación P008-FIN-SPEC-001](docs/P008-FIN-SPEC-001_functional_specification.md) |
 | Datos | Exclusivamente sintéticos |
 | Aceptación | Aceptados por el Owner (P008-BASELINE-001): base financiera, especificación 0.2, registros de conocimiento corregidos, caso sintético 1.0.0, mockup conceptual v0.1 y referencia de diseño v0.1 |
@@ -35,17 +35,20 @@ contabilidad por partida doble.
 | [docs/P008-FIN-SPEC-001_functional_specification.md](docs/P008-FIN-SPEC-001_functional_specification.md) | Especificación funcional maestra: contratos funcional, de datos, de cálculo, de arquitectura, de UI/UX y de validación (única especificación activa) |
 | [docs/conceptual/P008_Financial_Intelligence_Studio_Mockup_v0.1.html](docs/conceptual/P008_Financial_Intelligence_Studio_Mockup_v0.1.html) | Mockup conceptual aceptado (original; contiene cifras del caso, no es resultado ni evidencia) |
 | [docs/conceptual/P008_Financial_Intelligence_Studio_Design_Reference_v0.1.html](docs/conceptual/P008_Financial_Intelligence_Studio_Design_Reference_v0.1.html) | Referencia de diseño derivada del mockup, sin cifras; la que usan las sesiones de implementación |
+| [docs/conceptual/P008_Financial_Intelligence_Studio_Dashboard_F10_Mockup_v0.2.html](docs/conceptual/P008_Financial_Intelligence_Studio_Dashboard_F10_Mockup_v0.2.html) | Mockup conceptual **candidato** v0.2 (propuesta UI/UX, no aceptada): Dashboard con cifras ilustrativas ajenas al caso y vista F10 *Pronósticos financieros* (Pronóstico, Modelo, Validación) sin resultados. Complementa al mockup v0.1; no lo sustituye |
 | [docs/comparison_protocol.md](docs/comparison_protocol.md) | Protocolo de la comparación aislada frente a gobernada (recurso protegido del Owner) |
 | [data/Financial_Business_Case.xlsx](data/Financial_Business_Case.xlsx) | Libro de entrada sintético: 60 meses (2022-01 a 2026-12), 16 hojas de datos más README. Insumo común de las implementaciones |
 | [data/business_case_schema.json](data/business_case_schema.json) | Contrato de entrada legible por máquina: hojas, columnas, tipos, llaves y convenciones |
 | [docs/business_case_data_dictionary.md](docs/business_case_data_dictionary.md) | Diccionario de datos, hechos autoritativos, parámetros de generación y reproducción (generado) |
 | [data/negative_fixtures/](data/negative_fixtures/README.md) | Libros con un defecto deliberado cada uno, para pruebas de rechazo. En la comparación se reservan para la evaluación posterior a la entrega |
-| [docs/documentary_index.md](docs/documentary_index.md) | Índice de las siete referencias financieras y su manejo de derechos |
+| [docs/documentary_index.md](docs/documentary_index.md) | Índice de las referencias financieras y econométricas y su manejo de derechos |
+| [docs/forecasting_contract.md](docs/forecasting_contract.md) | Contrato candidato de pronóstico (propuesto, no vigente): series, horizontes, selección, evaluación, diagnósticos y obligaciones de regresión |
 | [knowledge/financial_statements_and_periods.md](knowledge/financial_statements_and_periods.md) | Estados financieros, periodos, comparación y reglas de derivación (depreciación, deuda, ISR, capital) |
 | [knowledge/trema.md](knowledge/trema.md) | TREMA: significado, fórmula adoptada y convenciones |
 | [knowledge/wacc.md](knowledge/wacc.md) | WACC: CAPM, costo de la deuda neto, escudo fiscal, pesos objetivo |
 | [knowledge/financial_ratios.md](knowledge/financial_ratios.md) | Razones esenciales, semántica mensual y anual, manejo de denominadores inválidos |
 | [knowledge/reconciliation_and_integrity.md](knowledge/reconciliation_and_integrity.md) | Invariantes, control bancario independiente y tratamiento de cada categoría de entrada |
+| [knowledge/arima_forecasting.md](knowledge/arima_forecasting.md) | Series de tiempo, ARIMA, validación y pronóstico (propuesto, no vigente) |
 | [tools/generate_business_case.py](tools/generate_business_case.py) | Generador reproducible del libro (semilla fija) |
 | [tools/validate_business_case.py](tools/validate_business_case.py) | Validador del contrato de entrada |
 | [tools/make_negative_fixtures.py](tools/make_negative_fixtures.py) | Generador de los libros negativos |
@@ -80,6 +83,9 @@ esperados para evaluar las implementaciones se conservan fuera del repositorio.
 - La aplicación está especificada pero no implementada; su implementación requiere autorización del Owner.
 - Fuera del alcance: pronósticos (ARIMA y otros), evaluación de proyectos (VPN, TIR, sensibilidad), edición de
   escenarios, ERP y multiempresa.
+- El conocimiento ARIMA, el contrato candidato y el mockup Dashboard/F10 v0.2 documentan una extensión futura
+  **candidata**, diferida a P008-FINANCE-003; no la activan. Solo una revisión de la especificación aceptada por el
+  Owner la incorporaría al alcance.
 
 ## Cómo abrirlo con Claude Code
 

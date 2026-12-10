@@ -38,10 +38,16 @@ knowledge across sessions. The methodology is described in `.ai/governance/educa
 | Date | December 10, 2026 |
 | Duration | Four hours |
 | Location | IA Center, Ciudad Juárez, Mexico |
-| Exercises | Thermal Control System (simulated PID temperature control); Financial Accounting System (financial statements from synthetic transactions) |
+| Exercise | Financial Intelligence Studio (`projects/financial_accounting/`): financial statements, ratios, TREMA and WACC from a synthetic case, with a proposed econometric (ARIMA) forecasting extension |
 
 The exercises are vehicles for teaching governed development; they are not the primary purpose of the Academy.
 Workshop details: `workshops/beyond_the_prompt/README.md`.
+
+**Scope change (Owner direction, P008-RELEASE-001, 2026-12-10).** The Thermal Control System exercise (simulated PID
+temperature control), defined in P008-FOUNDATION-001 as a scope README only and never implemented, is withdrawn from
+the active workshop scope and removed from the distributable tree; its scope README remains in Git history. The
+Academy's general engineering principles, governance and methodology are unchanged. A future engineering exercise
+would require a new Owner assignment.
 
 ## 4. Boundaries
 
@@ -59,7 +65,7 @@ All content is subject to `.ai/governance/public_content_policy.md`.
 |---|---|---|---|---|
 | 0 | Project Foundation | Governed, public-safe repository foundation | Governance, agent configuration, validation checks, workshop and exercise identity | — |
 | 1 | Workshop Infrastructure | Portable participant environment and readiness verification | Setup and dependency checks, future MCP configuration, readiness procedure | 0 |
-| 2 | Educational Projects | Both exercises implemented with their own Level 2 governance | Exercise packages, contracts, implementations, deterministic tests | 0, 1 |
+| 2 | Educational Projects | The financial exercise governed at Level 2 and implemented under Owner assignment | Exercise package, contracts, implementations, deterministic tests | 0, 1 |
 | 3 | Educational Content | Workshop narrative and participant material | Agenda, guides, exercises, templates | 0, 2 |
 | 4 | Integration and Validation | End-to-end rehearsal on a participant-equivalent environment | Rehearsal evidence, corrected defects, readiness report | 1, 2, 3 |
 | 5 | Publication | Owner-authorized public release | License, publication review, release record | 4 and Owner authorization |
@@ -69,8 +75,8 @@ Phases may overlap where dependencies allow; the workshop date constrains the or
 ## 6. Technology decisions
 
 None beyond the Owner-established participant platform (Windows 10/11, Claude Desktop with Claude Code, Git for
-Windows; see `README.md`). Implementation technologies, simulation models, PID parameters and accounting semantics
-are decided in Phase 2 assignments.
+Windows; see `README.md`). Implementation technologies, accounting semantics and forecasting methods are decided in
+Phase 2 assignments.
 
 ## 7. Validation strategy
 
@@ -104,3 +110,7 @@ A commit, a passing check or a published branch is never acceptance.
 | OD-04 | Exercise implementation technologies | Owner with agent recommendation | Phase 2 |
 | OD-05 | Whether the exercises remain in this repository or become separate repositories later | Owner | Phase 2 |
 | OD-06 | Supported participant platforms beyond Windows 10/11 | Owner, after validation | Phase 4 |
+| OD-F | Financial exercise forecasting extension: acceptance of `projects/financial_accounting/knowledge/arima_forecasting.md` and of the candidate contract `projects/financial_accounting/docs/forecasting_contract.md`, its decisions OD-F1 to OD-F9, and the specification revision that would admit forecasting (the accepted baseline excludes it) | Owner | **Deferred (OD-R2)** to P008-FINANCE-003, after the P008-RELEASE-001 publication; before the second comparative exercise |
+| OD-01b | Licensing of the workshop HTML artifacts (presentation, comparative study) and their embedded resources | Owner | **Decided (P008-RELEASE-001):** HTML software and scripts, and the embedded first-experiment application source, MIT; educational presentation and study content, diagrams and visual design CC BY 4.0; speaker photograph and likeness, trademarks and logos, product screenshots and third-party material excluded (`LICENSE-DOCS.md`) |
+| OD-R1 | Public distribution of the two product screenshots embedded in workshop presentation v1.14 | Owner | **Decided (P008-RELEASE-001):** explicitly cleared for public distribution as part of the presentation, including the internal project information visible in them; the clearance covers only those two images and waives no other public-content control; no reuse right is granted over them |
+| OD-R2 | Scope of the P008-RELEASE-001 publication | Owner | **Decided (P008-RELEASE-001):** accepted financial baseline (specification 0.2, F01–F09, accepted knowledge and conceptual references, first experiment and its evidence); forecasting resources published as non-normative candidates; P008-FINANCE-003 deferred until after publication |

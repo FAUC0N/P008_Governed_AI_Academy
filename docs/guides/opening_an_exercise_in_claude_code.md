@@ -1,8 +1,8 @@
 # Cómo abrir un ejercicio en Claude Code
 
-> **Estado:** guía preliminar. Los ejercicios aún no están implementados y el comportamiento descrito se basa en
-> la documentación de Claude Code; su observación en una sesión real de este repositorio está pendiente
-> (`.ai/knowledge/environment/claude_code_instruction_discovery.md`).
+> **Estado:** guía preliminar. La aplicación del ejercicio no está implementada en este repositorio. El
+> descubrimiento de instrucciones en `projects/financial_accounting/` se observó en una sesión real; el resto se basa
+> en la documentación de Claude Code (`.ai/knowledge/environment/claude_code_instruction_discovery.md`).
 
 ## Idea principal
 
@@ -12,7 +12,6 @@ ejercicio, abre Claude Code **en la carpeta del ejercicio**, no en la raíz del 
 | Si abres Claude Code en… | Trabajas en… |
 |---|---|
 | la raíz del repositorio | la Academia: documentación, gobernanza y material del taller |
-| `projects/thermal_control/` | el ejercicio de control térmico |
 | `projects/financial_accounting/` | el ejercicio de contabilidad financiera |
 
 ## Pasos (Claude Desktop, pestaña Code)
@@ -20,7 +19,7 @@ ejercicio, abre Claude Code **en la carpeta del ejercicio**, no en la raíz del 
 1. Clona el repositorio (ver `README.md`).
 2. En Claude Desktop, abre la pestaña **Code** e inicia una sesión nueva.
 3. Como carpeta de trabajo, selecciona la carpeta del ejercicio, por ejemplo
-   `P008_Governed_AI_Academy\projects\thermal_control`.
+   `P008_Governed_AI_Academy\projects\financial_accounting`.
 4. Pídele al agente que recupere el contexto antes de empezar, por ejemplo: «Recupera el contexto de este ejercicio
    y dime qué instrucciones aplican».
 
